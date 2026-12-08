@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Englishland</title>
+<meta name="claude:search" content="A bright, playful English learning app for a young beginner, with 39 lessons including Islam, good values, respect, cleanliness and dreams, six short value stories, a word search, from the alphabet, numbers and shapes to daily routines, places in town, health, jobs, technology and religion. Each lesson has picture word cards that speak aloud, example sentences, Arabic help, and a 10-question practice quiz with stars. Includes daily missions, trivia, memory match, spelling bee, word rush and a clock game. Like a kids' vocabulary course or Duolingo-style word trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for an 11-year-old: cheerful, clear, never babyish
+   IDEA a sunny sticker workbook: lessons are bright tiles, stars are stickers you earn
+   PICTURE the lesson itself: big picture cards that talk, a friendly owl guide on top
+   COLOUR white paper, sun-yellow band, sky blue, leaf green, coral, plum per level
+   TYPE Baloo 2 rounded display + Nunito text + Cairo for Arabic
+   LAYOUT hero with greeting and missions side by side; games row; four level shelves; stacks on phones */
+:root{color-scheme:light;--bg:#fff;--ink:#1c2448;--mut:#566089;--sun:#ffcf2e;--sky:#2a7bff;--leaf:#11a15f;--coral:#ff5a4e;--plum:#7b4dff;--line:#e4e7f2;--soft:#fff6d2}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.disp{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+.ar{font-family:Cairo,'Noto Naskh Arabic',Tahoma,sans-serif;direction:rtl;unicode-bidi:isolate}
+body.noar .ar:not(.keep){display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:16px;border:0;background:var(--sky);color:#fff;font-weight:800;box-shadow:0 4px 0 #1a56c4;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1a56c4}
+.btn.g{background:var(--leaf);box-shadow:0 4px 0 #0b7444}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 #d5d9e8;border:2px solid var(--line)}
+.btn.c{background:var(--coral);box-shadow:0 4px 0 #c83a30}
+.btn svg{width:22px;height:22px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.logo{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-weight:800;font-size:26px;color:var(--ink)}
+.logo svg{width:38px;height:42px}
+.logo span{color:var(--sky)}
+.chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--soft);font-weight:800;font-size:15px;white-space:nowrap}
+.chip i{font-style:normal;color:#e6a300;font-size:18px}
+@media(max-width:520px){.logo{font-size:22px}.chip.hide-s{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <button class="logo" data-act="home" aria-label="Englishland home"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#owl"/></svg>English<span>land</span></button>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="owl" viewBox="0 0 120 130">
+<ellipse cx="60" cy="124" rx="36" ry="5" fill="#1c244822"/>
+<path d="M22 42Q19 16 37 22L48 30Q60 26 72 30L83 22Q101 16 98 42Q108 72 96 100Q84 121 60 121Q36 121 24 100Q12 72 22 42Z" fill="#2a7bff"/>
+<path d="M28 40Q32 28 44 32" stroke="#6aa6ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="60" cy="90" rx="25" ry="27" fill="#ffd84d"/>
+<path d="M45 80q4 4 8 0M57 88q4 4 8 0M69 80q4 4 8 0M51 98q4 4 8 0M63 98q4 4 8 0" stroke="#dca72b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="44" cy="53" r="15" fill="#fff"/><circle cx="76" cy="53" r="15" fill="#fff"/>
+<circle cx="46" cy="55" r="7.5" fill="#1c2448"/><circle cx="74" cy="55" r="7.5" fill="#1c2448"/>
+<circle cx="48.5" cy="52" r="2.6" fill="#fff"/><circle cx="76.5" cy="52" r="2.6" fill="#fff"/>
+<path d="M55 65H65L60 73Z" fill="#ff8a1f"/>
+<path d="M22 66Q7 82 18 102Q29 94 31 77Z" fill="#1a5fd6"/><path d="M98 66Q113 82 102 102Q91 94 89 77Z" fill="#1a5fd6"/>
+<path d="M50 121l-4 6M54 121v7M66 121v7M70 121l4 6" stroke="#ff8a1f" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<main id="app" aria-live="polite"><p class="wrap" style="padding-top:40px">Loading your lessons…</p></main>
+
+<style>
+.hero{background:var(--sun)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding-block:clamp(24px,4vw,48px);align-items:stretch}
+.hi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;align-content:center}
+.hi>svg{width:clamp(96px,14vw,150px);height:auto}
+.hi h1{font-size:clamp(34px,5vw,52px)}
+.hi h1 button{border:0;background:none;padding:0;font:inherit;text-decoration:underline dotted 3px;text-underline-offset:6px}
+.hi p{margin:6px 0 0;font-size:18px;font-weight:700}
+.hi .ar{font-size:17px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 #e8b400}
+.stat b{display:block;font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-size:32px;line-height:1}
+.stat span{font-size:14px;font-weight:700;color:var(--mut)}
+.cont{grid-column:1/-1;justify-self:start}
+.miss{background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 5px 0 #e8b400;display:flex;flex-direction:column;gap:12px}
+.miss h2{font-size:28px}
+.miss h2 small{display:block;font:700 15px Nunito;color:var(--mut);margin-top:4px}
+.m{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
+.m .ck{width:40px;height:40px;border-radius:12px;border:3px solid var(--line);display:grid;place-items:center;font-weight:800;color:#fff}
+.m.done .ck{background:var(--leaf);border-color:var(--leaf)}
+.m b{display:block;font-size:16px}
+.m .ar{font-size:14px;color:var(--mut)}
+.m .n{font-weight:800;white-space:nowrap}
+.pb{height:10px;border-radius:9px;background:#eef0f7;overflow:hidden;margin-top:4px}
+.pb i{display:block;height:100%;background:var(--leaf);border-radius:9px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stats{gap:6px}.stat{padding:10px}.stat b{font-size:26px}.stat span{font-size:13px}}
+</style>
+
+<style>
+.sec{padding-block:clamp(26px,4vw,44px)}
+.sh{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sh h2{font-size:clamp(28px,3.6vw,38px)}
+.sh .ar{font-size:18px;color:var(--mut);font-weight:700}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.gc{text-align:left;border:0;border-radius:22px;padding:18px;color:#fff;min-height:150px;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .12s}
+.gc:hover{transform:translateY(-3px)}
+.gc .e{font-size:44px;line-height:1}
+.gc b{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-size:24px;line-height:1.1;margin-top:auto}
+.gc span{font-size:15px;font-weight:700;opacity:.95}
+.lvl{border-top:2px solid var(--line)}
+.lvh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.lvh .no{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 28px 'Baloo 2',Nunito,system-ui,sans-serif}
+.lvh h2{font-size:clamp(26px,3.2vw,34px)}
+.lvh .ar{color:var(--mut);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{position:relative;text-align:left;border:2px solid color-mix(in srgb,var(--c) 30%,#fff);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:2px;min-height:150px;transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 35%,#fff)}
+.tile .ti{font-size:40px;line-height:1.1}
+.tile b{font-size:18px;line-height:1.2;margin-top:6px}
+.tile .ar{font-size:14px;color:var(--mut)}
+.tile .st{margin-top:auto;padding-top:6px;color:#f2a900;font-size:20px;letter-spacing:2px}
+.tile .pb i{background:var(--c)}
+.tile.new::after{content:"Next";position:absolute;top:10px;right:10px;background:var(--coral);color:#fff;font-weight:800;font-size:13px;padding:2px 10px;border-radius:99px}
+.set{background:var(--soft)}
+.setg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.field{background:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.field label{font-weight:800}
+select,input[type=text]{font:inherit;font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:#fff;color:var(--ink)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;min-height:46px}
+.tog input{width:24px;height:24px;accent-color:var(--leaf)}
+.help{margin:18px 0 0;color:var(--mut);font-size:15px;max-width:70ch}
+footer{padding:26px 0 40px;color:var(--mut);font-size:15px}
+</style>
+
+<style>
+.th{background:color-mix(in srgb,var(--c) 14%,#fff);border-bottom:3px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.th .wrap{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:18px}
+.bk{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;display:grid;place-items:center}
+.bk svg{width:24px;height:24px}
+.th .ic{font-size:52px;line-height:1}
+.th h1{font-size:clamp(30px,4.4vw,46px)}
+.th .ar{font-size:18px;color:var(--mut);font-weight:700}
+.th .st{color:#f2a900;font-size:26px;letter-spacing:3px;white-space:nowrap;text-align:right}
+.th .st small{display:block;font-size:14px;color:var(--mut);letter-spacing:0;font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tab{flex:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;min-height:46px;font-weight:800}
+.tab .ar{font-size:13px;color:var(--mut);margin-left:6px}
+.tab[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.tab[aria-selected=true] .ar{color:#fff}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.bar p{margin:0;color:var(--mut);font-weight:700;flex:1 1 260px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;padding-bottom:40px}
+.wc{position:relative;border:2px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.wc.got{border-color:color-mix(in srgb,var(--leaf) 55%,#fff)}
+.wc.got::after{content:"✓";position:absolute;top:10px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.wbtn{border:0;background:color-mix(in srgb,var(--c) 8%,#fff);padding:18px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.wbtn:active{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.wbtn b{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-size:28px;line-height:1.1}
+.wbtn .ar{font-size:17px;color:var(--mut)}
+.wbtn .L{position:absolute;top:8px;left:12px;font:800 30px 'Baloo 2',Nunito,system-ui,sans-serif;color:var(--c)}
+.em{font-size:64px;line-height:1.15}
+.sw{display:inline-block;width:72px;height:72px;border-radius:50%;border:3px solid #d9dcea;margin:4px 0}
+.tx{display:inline-grid;place-items:center;min-width:84px;height:76px;padding:0 12px;border-radius:18px;background:#fff;border:3px solid var(--c,var(--sky));color:var(--c,var(--sky));font:800 40px 'Baloo 2',Nunito,system-ui,sans-serif}
+.ex{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:2px dashed var(--line);margin-top:auto}
+.ex span{flex:1;font-size:15px;line-height:1.35}
+mark{background:#ffe680;color:inherit;border-radius:4px;padding:0 2px;font-weight:800}
+.sl{flex:none;border:2px solid var(--line);background:#fff;border-radius:12px;min-height:44px;padding:4px 10px;font-weight:800;font-size:14px}
+.phs{display:flex;flex-direction:column;gap:10px;padding-bottom:40px;max-width:820px}
+.ph{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:12px 14px;background:#fff}
+.ph b{display:block;font-size:19px}
+.ph .ar{font-size:16px;color:var(--mut)}
+.pl{width:52px;height:52px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center}
+.pl svg{width:26px;height:26px}
+.tip .ar,.bar p .ar,.hi p.ar{display:block;margin-top:2px}
+.tip{background:var(--soft);border-radius:16px;padding:12px 16px;font-weight:700;margin:16px 0;max-width:820px}
+.prac{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 22px}
+.pk{border:2px solid var(--line);border-radius:18px;padding:14px;background:#fff}
+.pk b{display:block;font-size:17px}
+.pk span{color:var(--mut);font-size:15px}
+</style>
+
+<style>
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 0 40px}
+.gen{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative;padding:14px 10px;border-radius:24px}
+.gen+.gen{margin-top:26px}
+.gen+.gen::before{content:"";position:absolute;top:-28px;left:50%;width:4px;height:26px;background:var(--line)}
+.gen h3{width:100%;text-align:center;font-size:20px;color:var(--mut)}
+.fm{border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px 12px;min-width:120px;display:flex;flex-direction:column;align-items:center}
+.fm .em{font-size:48px}
+.fm b{font-size:18px}
+.fm .ar{font-size:14px;color:var(--mut)}
+.fm.me{border-color:var(--coral);background:#fff1ef}
+.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.ckc{border:2px solid var(--line);border-radius:20px;background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ckc svg{width:120px;height:120px}
+.ckc b{font-size:18px}
+.ckc span{color:var(--mut);font-weight:700}
+</style>
+
+<style>
+.qz{max-width:760px;margin:0 auto;padding:18px max(4vw,16px) 50px}
+.qh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.qh h1{font-size:24px}
+.qh .n{font-weight:800;white-space:nowrap}
+.qbar{height:14px;border-radius:9px;background:#eef0f7;overflow:hidden;margin:12px 0 18px}
+.qbar i{display:block;height:100%;background:var(--leaf);border-radius:9px;transition:width .3s}
+.qq{text-align:center}
+.qq h2{font-size:clamp(26px,4vw,34px)}
+.qq .ar{color:var(--mut);font-weight:700;font-size:17px}
+.qpic{margin:14px auto;display:grid;place-items:center;min-height:120px}
+.qpic .em{font-size:110px}
+.qpic .sw{width:120px;height:120px}
+.qpic .tx{font-size:60px;height:110px;min-width:130px}
+.qpic svg{width:200px;height:200px}
+.qar{font-size:40px;font-weight:700;margin:20px 0}
+.sent{font-size:24px;font-weight:700;margin:6px 0 10px}
+.trq{font-size:clamp(22px,3.4vw,28px);font-weight:800;margin:8px 0 4px;line-height:1.25}
+.bigplay{display:inline-flex;align-items:center;gap:10px;margin:20px auto;border:0;background:var(--sky);color:#fff;border-radius:999px;padding:14px 28px;font-weight:800;font-size:20px;box-shadow:0 5px 0 #1a56c4}
+.bigplay svg{width:34px;height:34px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.op{border:3px solid var(--line);background:#fff;border-radius:20px;min-height:76px;padding:12px;font-weight:800;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 0 #e1e4ef;transition:transform .1s}
+.op:active{transform:translateY(3px)}
+.op .em{font-size:64px}
+.op.ok{border-color:var(--leaf);background:#e3f8ec;animation:pop .35s}
+.op.no{border-color:var(--coral);background:#ffe9e7}
+.op:disabled{cursor:default}
+.lt{font:800 52px 'Baloo 2',Nunito,system-ui,sans-serif}
+@keyframes pop{50%{transform:scale(1.07)}}
+.fb{margin-top:18px;border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fb.good{background:#e3f8ec}
+.fb.bad{background:#ffe9e7}
+.fb p{margin:0;flex:1 1 220px;font-weight:800;font-size:19px}
+.fb p span{display:block;font-weight:700;font-size:16px}
+.built{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.slot{width:48px;height:58px;border-radius:12px;border:3px dashed #c9cee0;display:grid;place-items:center;font:800 30px 'Baloo 2',Nunito,system-ui,sans-serif}
+.slot.f{border-style:solid;border-color:var(--sky);background:#eaf2ff}
+.tilesq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lt2{width:56px;height:60px;border-radius:14px;border:0;background:var(--sun);font:800 30px 'Baloo 2',Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #e0a900}
+.lt2:disabled{opacity:.25}
+.res{text-align:center;padding-top:20px}
+.res .big{font-size:72px;color:#f2a900;letter-spacing:6px;line-height:1}
+.res h2{font-size:clamp(32px,5vw,46px);margin:10px 0 4px}
+.res p{font-size:19px;font-weight:700;margin:4px 0}
+.res .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.timer{height:18px;border-radius:9px;background:#eef0f7;overflow:hidden;margin:10px 0 4px}
+.timer i{display:block;height:100%;background:var(--coral)}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.mc{aspect-ratio:1/1.05;border:0;border-radius:18px;background:var(--plum);color:#fff;font:800 34px 'Baloo 2',Nunito,system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 4px 0 #5530c4;padding:6px}
+.mc.o{background:#fff;color:var(--ink);border:3px solid var(--plum);box-shadow:none;font-size:clamp(15px,3.4vw,22px);line-height:1.1}
+.mc.o .em{font-size:clamp(34px,8vw,56px)}
+.mc.d{border-color:var(--leaf);background:#e3f8ec}
+@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wbtn b{font-size:22px}.wbtn .em{font-size:50px}.ex{flex-direction:column;align-items:stretch}.ex span{font-size:14px}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.op{font-size:19px}.op .em{font-size:52px}.th .wrap{grid-template-columns:auto auto minmax(0,1fr)}.th .st{grid-column:1/-1;text-align:left}.th .ic{font-size:40px}}
+.modal{position:fixed;inset:0;background:rgba(28,36,72,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal form{background:#fff;border-radius:28px;padding:28px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;border:6px solid var(--sun)}
+.modal svg{width:110px;height:120px;margin:0 auto}
+.modal h2{font-size:34px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:60;max-width:90vw}
+.cf{position:fixed;top:-20px;width:12px;height:16px;z-index:70;pointer-events:none;animation:fall 2.4s ease-in forwards;border-radius:3px}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+
+
+<style>
+.rcol{display:flex;flex-direction:column;gap:14px}
+.wotd{background:#fff;border-radius:24px;padding:14px 20px;box-shadow:0 5px 0 #e8b400}
+.wotd .k{font-weight:800;color:var(--mut);font-size:14px}
+.wd{display:flex;gap:14px;align-items:center;border:0;background:none;padding:4px 0 0;text-align:left;width:100%}
+.wd .em{font-size:52px}.wd .sw{width:56px;height:56px}.wd .tx{height:56px;min-width:64px;font-size:28px}
+.wd b{display:block;font:800 28px/1.1 'Baloo 2',Nunito,system-ui,sans-serif}
+.wd small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.stories{background:#e6f7f4}
+.strs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.str{text-align:left;border:0;background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:2px;min-height:190px;box-shadow:0 5px 0 #bfe7df;transition:transform .12s}
+.str:hover{transform:translateY(-3px)}
+.str .sp{font-size:50px;line-height:1.1}
+.str b{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-size:22px;line-height:1.1;margin-top:6px}
+.str .ar{font-size:15px;color:var(--mut)}
+.str .vl{font-size:13px;font-weight:800;color:#0b7a6d;margin-top:6px}
+.str .st{margin-top:auto;padding-top:6px;color:#f2a900;font-size:20px;letter-spacing:2px}
+#srch{width:100%;max-width:560px;min-height:52px;font-size:17px;border-radius:16px}
+.sres{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
+.sr{display:grid;grid-template-columns:64px minmax(0,1fr) 52px;gap:10px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:10px;background:#fff}
+.sr .em{font-size:44px;text-align:center}.sr .sw{width:48px;height:48px}.sr .tx{min-width:56px;height:52px;font-size:24px}
+.sr b{display:block;font-size:19px}.sr .ar{font-size:15px;color:var(--mut)}
+.sr .sl{grid-column:2/4;justify-self:start}
+.pbt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sl.rec.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.sents{display:flex;flex-direction:column;gap:8px;max-width:820px}
+.sen{text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 16px;transition:background .2s,border-color .2s}
+.sen b{display:block;font-size:20px;font-weight:700;line-height:1.35}
+.sen .ar{font-size:16px;color:var(--mut)}
+.sen.on{border-color:#0e9f8e;background:#e6f7f4}
+.dream{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start;padding-bottom:44px}
+.dcard{position:sticky;top:80px;background:var(--soft);border-radius:24px;padding:22px;text-align:center}
+.dcard .em{font-size:80px}
+.dsen{font:700 clamp(22px,3vw,28px)/1.3 'Baloo 2',Nunito,system-ui,sans-serif;margin:8px 0}
+.dcard .ar{font-size:17px;color:var(--mut);margin:0 0 6px}
+.saved{color:var(--leaf);font-weight:800;margin:8px 0 0}
+.dh{font-size:22px;margin:0 0 10px}.dh .ar{font-size:15px;color:var(--mut);font-family:Cairo,sans-serif}
+.dopts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dop{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.dop .de{font-size:24px}.dop .ar{font-size:13px;color:var(--mut);font-weight:600}
+.dop.on{border-color:#0e9f8e;background:#e6f7f4}
+@media(max-width:820px){.dream{grid-template-columns:minmax(0,1fr)}.dcard{position:static}}
+@media(max-width:560px){.ph{grid-template-columns:52px minmax(0,1fr)}.ph .pbt{grid-column:2;justify-content:flex-start}}
+</style>
+<footer><div class="wrap">Made with love for a big brother’s little sister. Progress is saved in this browser on this device.</div></footer>
+<div id="modal"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+const LV=[
+ {name:'First steps',ar:'الخطوات الأولى',col:'#ff5a4e'},
+ {name:'Me and my day',ar:'أنا ويومي',col:'#2a7bff'},
+ {name:'Out and about',ar:'في الخارج',col:'#11a15f'},
+ {name:'The big world',ar:'العالم الكبير',col:'#7b4dff'},
+ {name:'Values and faith',ar:'القيم والإيمان',col:'#0e9f8e'}];
+const TOPICS=[];const TOP={};
+function T(id,lvl,name,ar,icon,words,phr){
+ const abc=id==='abc';
+ const w=words.trim().split('\n').map(l=>{const f=l.split('|').map(x=>x.trim());return abc?{L:f[0],pic:f[1],en:f[2],ar:f[3],ex:f[4]}:{pic:f[0],en:f[1],ar:f[2],ex:f[3]}});
+ const p=(phr||'').trim().split('\n').filter(Boolean).map(l=>{const f=l.split('|');return{en:f[0].trim(),ar:f[1].trim()}});
+ const t={id,lvl,name,ar,icon,w,p,col:LV[lvl-1].col};TOPICS.push(t);TOP[id]=t;
+}
+
+T('abc',1,'The alphabet','الحروف','🔤',`
+A|🍎|apple|تفاحة|A is for apple.
+B|⚽|ball|كرة|B is for ball.
+C|🐱|cat|قطة|C is for cat.
+D|🐶|dog|كلب|D is for dog.
+E|🥚|egg|بيضة|E is for egg.
+F|🐟|fish|سمكة|F is for fish.
+G|🍇|grapes|عنب|G is for grapes.
+H|🏠|house|منزل|H is for house.
+I|🍦|ice cream|مثلجات|I is for ice cream.
+J|🧃|juice|عصير|J is for juice.
+K|🪁|kite|طائرة ورقية|K is for kite.
+L|🦁|lion|أسد|L is for lion.
+M|🌙|moon|قمر|M is for moon.
+N|👃|nose|أنف|N is for nose.
+O|🍊|orange|برتقالة|O is for orange.
+P|✏️|pencil|قلم رصاص|P is for pencil.
+Q|👸|queen|ملكة|Q is for queen.
+R|🐰|rabbit|أرنب|R is for rabbit.
+S|☀️|sun|شمس|S is for sun.
+T|🌳|tree|شجرة|T is for tree.
+U|☂️|umbrella|مظلة|U is for umbrella.
+V|🎻|violin|كمان|V is for violin.
+W|⌚|watch|ساعة يد|W is for watch.
+X|📦|box|صندوق|X is at the end of box.
+Y|🪀|yo-yo|يويو|Y is for yo-yo.
+Z|🦓|zebra|حمار وحشي|Z is for zebra.`,`
+The English alphabet has 26 letters.|في الأبجدية الإنجليزية 26 حرفًا.
+A, E, I, O and U are vowels.|حروف العلة هي A و E و I و O و U.
+How do you spell your name?|كيف تتهجين اسمك؟
+Can you say the alphabet?|هل تستطيعين قول الحروف كلها؟`);
+
+T('num',1,'Numbers and counting','الأرقام','🔢',`
+0|zero|صفر|Zero means nothing.
+1|one|واحد|I have one nose.
+2|two|اثنان|I have two eyes.
+3|three|ثلاثة|I see three birds.
+4|four|أربعة|A cat has four legs.
+5|five|خمسة|I have five fingers on one hand.
+6|six|ستة|A bee has six legs.
+7|seven|سبعة|A week has seven days.
+8|eight|ثمانية|A spider has eight legs.
+9|nine|تسعة|I go to bed at nine.
+10|ten|عشرة|I have ten fingers.
+11|eleven|أحد عشر|She is eleven years old.
+12|twelve|اثنا عشر|A year has twelve months.
+13|thirteen|ثلاثة عشر|My cousin is thirteen.
+15|fifteen|خمسة عشر|The bus comes in fifteen minutes.
+20|twenty|عشرون|I have twenty books.
+30|thirty|ثلاثون|There are thirty students in my class.
+50|fifty|خمسون|The bag costs fifty dirhams.
+100|one hundred|مئة|I got one hundred in my test!`,`
+How old are you?|كم عمرك؟
+I am eleven years old.|عمري إحدى عشرة سنة.
+How many brothers do you have?|كم أخًا لديك؟
+Let's count from one to ten.|لنعدّ من واحد إلى عشرة.`);
+
+T('col',1,'Colours and shapes','الألوان والأشكال','🎨',`
+#e53935|red|أحمر|The apple is red.
+#1e6fff|blue|أزرق|The sky is blue.
+#ffd000|yellow|أصفر|The sun is yellow.
+#22a447|green|أخضر|The grass is green.
+#ff8a00|orange|برتقالي|My bag is orange.
+#8e44ad|purple|بنفسجي|Grapes can be purple.
+#ff7eb6|pink|وردي|Her dress is pink.
+#222222|black|أسود|My hair is black.
+#ffffff|white|أبيض|Milk is white.
+#8b5a2b|brown|بني|Chocolate is brown.
+#9e9e9e|grey|رمادي|The elephant is grey.
+#d4af37|gold|ذهبي|The ring is gold.
+⭕|circle|دائرة|The sun looks like a circle.
+🔺|triangle|مثلث|A triangle has three sides.
+🟦|square|مربع|A square has four sides.
+🔷|diamond|معين|I draw a blue diamond.
+▬|rectangle|مستطيل|The door is a rectangle.
+💫|star shape|شكل نجمة|I cut a star shape from paper.`,`
+What color is it?|ما لونه؟
+It is blue.|إنه أزرق.
+My favorite color is green.|لوني المفضل هو الأخضر.
+What shape is it? It's a circle.|ما شكله؟ إنه دائرة.
+What is your favorite color?|ما لونك المفضل؟`);
+
+T('greet',1,'Greetings and introductions','التحية والتعارف','👋',`
+👋|hello|مرحبًا|Hello! How are you?
+😀|hi|أهلًا|Hi, my friend!
+🌞|good morning|صباح الخير|Good morning, teacher!
+🌤️|good afternoon|مساء الخير (بعد الظهر)|Good afternoon, Mr. Ali.
+🌆|good evening|مساء الخير (ليلًا)|Good evening, everyone.
+🌜|good night|تصبحين على خير|Good night, Mom!
+🙋|goodbye|وداعًا|Goodbye! See you tomorrow.
+🙏|please|من فضلك|Water, please.
+💐|thank you|شكرًا|Thank you very much!
+😔|sorry|آسفة|I am sorry.
+👍|yes|نعم|Yes, I can.
+👎|no|لا|No, thank you.
+🤝|friend|صديق|She is my friend.`,`
+How are you?|كيف حالك؟
+I'm fine, thank you. And you?|أنا بخير، شكرًا. وأنتِ؟
+What's your name?|ما اسمك؟
+My name is {name}.|اسمي {name}.
+Nice to meet you!|تشرفت بمعرفتك!
+Where are you from?|من أين أنتِ؟
+I'm from Morocco.|أنا من المغرب.
+See you later!|أراكِ لاحقًا!`);
+
+T('days',1,'Days of the week','أيام الأسبوع','📅',`
+Mon|Monday|الإثنين|School starts on Monday.
+Tue|Tuesday|الثلاثاء|I have English on Tuesday.
+Wed|Wednesday|الأربعاء|Wednesday is in the middle of the week.
+Thu|Thursday|الخميس|I play football on Thursday.
+Fri|Friday|الجمعة|We eat couscous on Friday.
+Sat|Saturday|السبت|On Saturday I visit my grandmother.
+Sun|Sunday|الأحد|Sunday is a day to rest.
+📅|today|اليوم|Today is a good day.
+⏩|tomorrow|غدًا|See you tomorrow!
+⏪|yesterday|أمس|Yesterday it was sunny.
+🗓️|week|أسبوع|A week has seven days.
+🎈|weekend|عطلة نهاية الأسبوع|I love the weekend.`,`
+What day is it today?|ما هو اليوم؟
+Today is Monday.|اليوم هو الإثنين.
+See you on Friday!|أراكِ يوم الجمعة!
+What do you do on Sunday?|ماذا تفعلين يوم الأحد؟`);
+
+T('months',1,'Months and seasons','الشهور والفصول','🌸',`
+Jan|January|يناير|January is the first month.
+Feb|February|فبراير|February is a short month.
+Mar|March|مارس|Spring starts in March.
+Apr|April|أبريل|It rains a lot in April.
+May|May|مايو|Flowers grow in May.
+Jun|June|يونيو|School ends in June.
+Jul|July|يوليو|We go to the beach in July.
+Aug|August|أغسطس|August is very hot.
+Sep|September|سبتمبر|School starts in September.
+Oct|October|أكتوبر|The leaves fall in October.
+Nov|November|نوفمبر|November is cool.
+Dec|December|ديسمبر|December is the last month.
+🌸|spring|الربيع|In spring there are many flowers.
+🏖️|summer|الصيف|In summer it is hot.
+🍂|autumn|الخريف|In autumn the leaves fall.
+⛄|winter|الشتاء|In winter it is cold.`,`
+When is your birthday?|متى عيد ميلادك؟
+My birthday is in May.|عيد ميلادي في شهر مايو.
+There are twelve months in a year.|في السنة اثنا عشر شهرًا.
+What is your favorite season?|ما فصلك المفضل؟`);
+
+T('family',2,'My family','عائلتي','👨‍👩‍👧',`
+👩|mother|أم|My mother is kind.
+👨|father|أب|My father works in a shop.
+👧|sister|أخت|My sister is funny.
+👦|brother|أخ|My brother plays football.
+👵|grandmother|جدة|My grandmother makes bread.
+👴|grandfather|جد|My grandfather tells stories.
+👩‍🦱|aunt|عمة / خالة|My aunt lives in Rabat.
+👨‍🦱|uncle|عم / خال|My uncle has a car.
+🧒|cousin|ابن العم / بنت الخالة|My cousin is my best friend.
+👶|baby|رضيع|The baby is sleeping.
+👪|parents|الوالدان|My parents love me.
+🏡|family|عائلة|I love my family.`,`
+This is my mother.|هذه أمي.
+I have one sister and two brothers.|عندي أخت واحدة وأخوان.
+How many sisters do you have?|كم أختًا لديك؟
+My family is big.|عائلتي كبيرة.`);
+
+T('body',2,'Body parts','أعضاء الجسم','🧍',`
+🙂|head|رأس|I wear a hat on my head.
+💇|hair|شعر|Her hair is long.
+👁️|eye|عين|Close one eye.
+👂|ear|أذن|My ear hurts.
+👃|nose|أنف|I smell with my nose.
+👄|mouth|فم|Open your mouth.
+🦷|tooth|سن|My tooth is white.
+👅|tongue|لسان|The dog has a long tongue.
+✋|hand|يد|Raise your hand.
+💪|arm|ذراع|My arm is strong.
+☝️|finger|إصبع|Point with your finger.
+🦵|leg|ساق|I kick the ball with my leg.
+🦶|foot|قدم|My foot is in the shoe.
+❤️|heart|قلب|My heart beats fast.`,`
+Touch your nose!|المسي أنفك!
+My head hurts.|رأسي يؤلمني.
+Wash your hands.|اغسلي يديك.
+I have two eyes and two ears.|لدي عينان وأذنان.`);
+
+T('feel',2,'Feelings and emotions','المشاعر والأحاسيس','😊',`
+😊|happy|سعيد|I am happy today.
+😢|sad|حزين|He is sad.
+😠|angry|غاضب|Please don't be angry.
+😩|tired|متعب|I am tired after school.
+😋|hungry|جائع|I am hungry, let's eat!
+🏜️|thirsty|عطشان|I am thirsty, I want water.
+😨|scared|خائف|I am scared of the dark.
+🤩|excited|متحمس|I am excited for Eid!
+🥱|bored|يشعر بالملل|I am bored. Let's play!
+🤒|sick|مريض|I am sick, I stay at home.
+😲|surprised|مندهش|She is surprised!
+😌|calm|هادئ|I feel calm by the sea.`,`
+How do you feel?|كيف تشعرين؟
+I feel happy.|أشعر بالسعادة.
+Why are you sad?|لماذا أنتِ حزينة؟
+I'm hungry and thirsty.|أنا جائعة وعطشانة.`);
+
+T('home',2,'Around the house','في البيت','🏠',`
+🏠|house|منزل|My house is big.
+🥘|kitchen|مطبخ|Mom cooks in the kitchen.
+🛏️|bedroom|غرفة النوم|I sleep in my bedroom.
+🛁|bathroom|حمام|The bathroom is clean.
+🛋️|living room|غرفة الجلوس|We watch TV in the living room.
+🚪|door|باب|Close the door, please.
+🪟|window|نافذة|Open the window.
+🛌|bed|سرير|My bed is soft.
+🪑|chair|كرسي|Sit on the chair.
+🍽️|table|طاولة|The food is on the table.
+🧊|fridge|ثلاجة|The milk is in the fridge.
+💡|lamp|مصباح|Turn on the lamp.
+📺|TV|تلفاز|I watch cartoons on TV.
+🪴|garden|حديقة|There are flowers in the garden.
+🪞|mirror|مرآة|I look in the mirror.`,`
+Where is the cat? It's under the bed.|أين القطة؟ إنها تحت السرير.
+My house has three bedrooms.|في منزلي ثلاث غرف نوم.
+Come to the kitchen!|تعالي إلى المطبخ!
+I clean my room.|أنظف غرفتي.`);
+
+T('clothes',2,'Clothes and accessories','الملابس والإكسسوارات','👕',`
+👕|T-shirt|قميص قصير الأكمام|My T-shirt is blue.
+👔|shirt|قميص|Dad wears a white shirt.
+👖|trousers|سروال|My trousers are black.
+👗|dress|فستان|She has a pretty dress.
+🩳|shorts|سروال قصير|I wear shorts in summer.
+👟|shoes|حذاء|My shoes are new.
+🧦|socks|جوارب|My socks are warm.
+🧢|cap|قبعة|I wear a cap in the sun.
+🧥|coat|معطف|Wear your coat, it's cold!
+🧣|scarf|وشاح|My scarf is red.
+🧤|gloves|قفازات|Gloves keep my hands warm.
+👓|glasses|نظارات|My teacher wears glasses.
+🧕|headscarf|حجاب|My mother wears a headscarf.
+💍|ring|خاتم|She has a gold ring.
+👜|handbag|حقيبة يد|My mother's handbag is brown.
+🩴|sandals|صندل|I wear sandals at the beach.
+⌚|watch|ساعة يد|My watch is new.
+🎀|ribbon|شريطة|I have a pink ribbon in my hair.`,`
+What are you wearing?|ماذا ترتدين؟
+I'm wearing a blue dress.|أرتدي فستانًا أزرق.
+Put on your shoes!|البسي حذاءك!
+It's cold. Wear your coat.|الجو بارد. البسي معطفك.`);
+
+T('food',2,'Food and drinks','الطعام والمشروبات','🍞',`
+🍞|bread|خبز|We eat bread every day.
+🥛|milk|حليب|I drink milk in the morning.
+💧|water|ماء|Drink water, please.
+🍵|tea|شاي|Moroccan tea is sweet.
+🥚|egg|بيضة|I eat an egg for breakfast.
+🧀|cheese|جبن|The cheese is yellow.
+🍚|rice|أرز|Rice is white.
+🥩|meat|لحم|We eat meat on Eid.
+🍲|soup|حساء|Harira is a Moroccan soup.
+🎂|cake|كعكة|Happy birthday! Here is your cake.
+🧃|juice|عصير|Orange juice, please.
+🥪|sandwich|شطيرة|I take a sandwich to school.
+🍯|honey|عسل|Honey is sweet.
+🫒|olives|زيتون|I like green olives.
+🥞|breakfast|فطور الصباح|I eat breakfast at seven.
+🍛|dinner|عشاء|We eat dinner together.`,`
+I'm hungry.|أنا جائعة.
+Can I have some water, please?|هل يمكنني الحصول على بعض الماء من فضلك؟
+It's delicious!|إنه لذيذ!
+What's for lunch?|ماذا يوجد للغداء؟`);
+
+T('fruit',2,'Fruits and vegetables','الفواكه والخضر','🍎',`
+🍎|apple|تفاحة|I eat an apple every day.
+🍌|banana|موزة|The banana is yellow.
+🍊|orange|برتقالة|This orange is sweet.
+🍇|grapes|عنب|I like green grapes.
+🍓|strawberry|فراولة|The strawberry is red.
+🍉|watermelon|بطيخ|Watermelon is great in summer.
+🍋|lemon|ليمون|The lemon is sour.
+🍐|pear|إجاص|The pear is green.
+🍑|peach|خوخ|The peach is soft.
+🥭|mango|مانجو|Mango juice is my favorite.
+🍍|pineapple|أناناس|The pineapple is big.
+🥕|carrot|جزر|The rabbit eats a carrot.
+🍅|tomato|طماطم|Mom puts tomato in the salad.
+🥔|potato|بطاطس|I like potato chips.
+🧅|onion|بصل|The onion makes me cry!
+🥒|cucumber|خيار|The cucumber is fresh.
+🫑|pepper|فلفل|The green pepper is crunchy.
+🌽|corn|ذرة|We eat corn at the beach.
+🥦|broccoli|بروكلي|Broccoli is a vegetable.`,`
+I like apples.|أحب التفاح.
+I don't like onions.|لا أحب البصل.
+Is a tomato a fruit or a vegetable?|هل الطماطم فاكهة أم خضار؟
+Fruits are healthy.|الفواكه مفيدة للصحة.`);
+
+T('verbs',2,'Action words','الأفعال','🏃',`
+😋|eat|يأكل|I eat breakfast.
+🥤|drink|يشرب|I drink water.
+😴|sleep|ينام|I sleep at night.
+🏃|run|يجري|I run in the park.
+🚶|walk|يمشي|I walk to school.
+📰|read|يقرأ|I read a story.
+✍️|write|يكتب|I write my name.
+🧸|play|يلعب|I play with my friends.
+🏊|swim|يسبح|I swim in the sea.
+🦘|jump|يقفز|I can jump high.
+🎤|sing|يغني|I sing a song.
+💃|dance|يرقص|We dance at the wedding.
+🍳|cook|يطبخ|My mother can cook tagine.
+🖼️|draw|يرسم|I draw a cat.
+📻|listen|يستمع|Listen to the teacher.
+🗣️|speak|يتكلم|I speak English!`,`
+What are you doing?|ماذا تفعلين؟
+I'm reading a book.|أقرأ كتابًا.
+Can you swim?|هل تستطيعين السباحة؟
+Yes, I can.|نعم، أستطيع.`);
+
+T('animals',3,'Animals','الحيوانات','🦁',`
+🐶|dog|كلب|The dog says woof.
+🐱|cat|قطة|The cat drinks milk.
+🐦|bird|طائر|The bird can fly.
+🐟|fish|سمكة|The fish lives in water.
+🐴|horse|حصان|The horse runs fast.
+🐮|cow|بقرة|The cow gives us milk.
+🐑|sheep|خروف|The sheep is white.
+🐐|goat|ماعز|The goat climbs the hill.
+🐔|chicken|دجاجة|The chicken lays eggs.
+🐪|camel|جمل|The camel lives in the desert.
+🦁|lion|أسد|The lion is the king of the jungle.
+🐘|elephant|فيل|The elephant has big ears.
+🐒|monkey|قرد|The monkey eats bananas.
+🐰|rabbit|أرنب|The rabbit has long ears.
+🐸|frog|ضفدع|The frog jumps.
+🐝|bee|نحلة|The bee makes honey.
+🐯|tiger|نمر|The tiger has stripes.
+🦒|giraffe|زرافة|The giraffe has a long neck.
+🐢|turtle|سلحفاة|The turtle is slow.`,`
+What animal is it?|ما هذا الحيوان؟
+It's a camel.|إنه جمل.
+I have a pet cat.|عندي قطة أليفة.
+Lions are strong.|الأسود قوية.`);
+
+T('weather',3,'Weather','الطقس','🌦️',`
+☀️|sunny|مشمس|It is sunny today.
+🌧️|rainy|ممطر|It is rainy, take an umbrella.
+☁️|cloudy|غائم|The sky is cloudy.
+💨|windy|عاصف|It is windy at the beach.
+❄️|snowy|مثلج|The mountains are snowy in winter.
+🥵|hot|حار|It is very hot in summer.
+🥶|cold|بارد|It is cold, wear a coat.
+⛈️|storm|عاصفة|There is a storm tonight.
+🌈|rainbow|قوس قزح|Look! A rainbow!
+🌡️|temperature|درجة الحرارة|The temperature is thirty degrees.`,`
+What's the weather like today?|كيف هو الطقس اليوم؟
+It's sunny and hot.|الجو مشمس وحار.
+It's raining!|إنها تمطر!
+Take your umbrella.|خذي مظلتك.`);
+
+T('class',3,'Classroom objects','أدوات القسم','✏️',`
+👩‍🏫|teacher|معلمة|My teacher is nice.
+🧑‍🎓|student|تلميذ|I am a good student.
+📕|book|كتاب|Open your book.
+📓|notebook|دفتر|Write in your notebook.
+🖊️|pen|قلم|Can I borrow your pen?
+✏️|pencil|قلم رصاص|My pencil is sharp.
+🧽|eraser|ممحاة|I need an eraser.
+📏|ruler|مسطرة|Draw a line with a ruler.
+🎒|schoolbag|محفظة|My schoolbag is heavy.
+🟩|board|سبورة|Look at the board.
+✂️|scissors|مقص|Cut the paper with scissors.
+🖍️|crayons|أقلام تلوين|I color with crayons.
+📄|paper|ورقة|Take a piece of paper.`,`
+Open your books.|افتحوا كتبكم.
+Listen and repeat.|استمعوا وكرروا.
+Raise your hand.|ارفعي يدك.
+I don't understand.|لا أفهم.
+Can you repeat, please?|هل يمكنك الإعادة من فضلك؟
+Can I go to the toilet, please?|هل يمكنني الذهاب إلى المرحاض من فضلك؟`);
+
+T('school',3,'School subjects','في المدرسة','🏫',`
+🏫|school|مدرسة|I go to school by bus.
+➗|math|الرياضيات|Math is my favorite subject.
+🔤|English|الإنجليزية|I learn English every day.
+📜|Arabic|العربية|We read stories in Arabic.
+⚗️|science|العلوم|In science we do experiments.
+🎨|art|التربية التشكيلية|I paint in art class.
+🤸|sport|التربية البدنية|We run in sport class.
+🎵|music|الموسيقى|We sing in music class.
+🗺️|geography|الجغرافيا|In geography we study maps.
+🛝|playground|ساحة اللعب|We play in the playground.
+📚|library|مكتبة|I read in the library.
+🔔|break|استراحة|At break I eat a snack.
+📝|homework|الواجب المنزلي|I do my homework after school.
+💯|test|امتحان|I have a test tomorrow.`,`
+What's your favorite subject?|ما مادتك المفضلة؟
+My favorite subject is English.|مادتي المفضلة هي الإنجليزية.
+What time does school start?|متى تبدأ المدرسة؟
+I'm in grade six.|أنا في المستوى السادس.`);
+
+T('time',3,'Telling the time','قراءة الساعة','⏰',`
+🕰️|clock|ساعة حائط|The clock is on the wall.
+⌚|watch|ساعة يد|My watch is new.
+⏳|hour|ساعة|An hour has sixty minutes.
+⏱️|minute|دقيقة|Wait a minute!
+1:00|o'clock|تمامًا|It's one o'clock.
+3:30|half past|والنصف|It's half past three.
+3:15|quarter past|والربع|It's quarter past three.
+3:45|quarter to|إلا ربعًا|It's quarter to four.
+🌅|morning|الصباح|I wake up in the morning.
+🌇|afternoon|بعد الظهر|I play in the afternoon.
+🌆|evening|المساء|We eat dinner in the evening.
+🌃|night|الليل|I sleep at night.
+⏰|early|باكرًا|I wake up early.
+⌛|late|متأخر|Hurry, we are late!`,`
+What time is it?|كم الساعة؟
+It's seven o'clock.|إنها السابعة تمامًا.
+I wake up at seven.|أستيقظ في السابعة.
+I go to bed at half past nine.|أذهب إلى النوم في التاسعة والنصف.`);
+
+T('dir',3,'Giving directions','الاتجاهات','🧭',`
+⬅️|left|يسار|Turn left at the shop.
+➡️|right|يمين|Turn right at the bank.
+⬆️|straight ahead|إلى الأمام مباشرة|Go straight ahead.
+🔙|go back|ارجعي|Go back to the corner.
+👫|next to|بجانب|The bank is next to the school.
+🙈|behind|خلف|The cat is behind the door.
+🚗|in front of|أمام|The car is in front of the house.
+↔️|between|بين|The shop is between the bank and the café.
+📥|in|في|The ball is in the box.
+📚|on|على|The book is on the table.
+⤵️|under|تحت|The cat is under the bed.
+🏘️|near|قريب|The park is near my house.
+🏔️|far|بعيد|The mountain is far from here.
+🧭|map|خريطة|Look at the map.
+🛣️|street|شارع|I live on this street.
+🚦|traffic lights|إشارات المرور|Stop at the traffic lights.`,`
+Excuse me, where is the bank?|عفوًا، أين البنك؟
+Go straight ahead and turn left.|امشي إلى الأمام ثم انعطفي يسارًا.
+It's on your right.|إنه على يمينك.
+Is it far?|هل هو بعيد؟
+No, it's very near.|لا، إنه قريب جدًا.`);
+
+T('trans',3,'Transport and travel','وسائل النقل','🚌',`
+🚙|car|سيارة|My father drives a car.
+🚌|bus|حافلة|I take the bus to school.
+🚆|train|قطار|The train goes to Casablanca.
+✈️|plane|طائرة|The plane flies in the sky.
+🚲|bike|دراجة|I ride my bike.
+🚕|taxi|سيارة أجرة|Let's take a taxi.
+⛵|boat|قارب|The boat is on the sea.
+🛵|motorbike|دراجة نارية|My uncle has a motorbike.
+🚑|ambulance|سيارة إسعاف|The ambulance is fast.
+🚏|bus stop|محطة الحافلة|Wait at the bus stop.
+🧳|suitcase|حقيبة سفر|My suitcase is ready.
+🛂|passport|جواز السفر|Show your passport, please.
+🏨|hotel|فندق|We sleep in a hotel.
+🗺️|trip|رحلة|We go on a trip to Marrakech.`,`
+How do you go to school?|كيف تذهبين إلى المدرسة؟
+I go to school by bus.|أذهب إلى المدرسة بالحافلة.
+I walk to school.|أذهب إلى المدرسة مشيًا.
+The train is late.|القطار متأخر.`);
+
+T('market',3,'Shopping, prices and money','التسوق والأثمان والنقود','🛒',`
+🛒|trolley|عربة التسوق|Push the trolley.
+🧺|basket|سلة|Put the apples in the basket.
+💰|money|نقود|I have some money.
+🪙|coins|قطع نقدية|I have five coins.
+🏷️|price|ثمن|What is the price?
+🧑‍💼|cashier|أمين الصندوق|The cashier says hello.
+🧾|receipt|وصل|Here is your receipt.
+🛍️|bag|كيس|Can I have a bag, please?
+🧴|bottle|قارورة|A bottle of water, please.
+🥫|can|علبة|A can of tomatoes, please.
+💸|cheap|رخيص|This shirt is cheap.
+💎|expensive|غالٍ|This watch is expensive.
+✅|buy|يشتري|I want to buy milk.
+💳|pay|يدفع|I pay at the cashier.
+💵|dirham|درهم|The bread costs two dirhams.
+🔄|change|الباقي|Here is your change.
+🏪|supermarket|سوق ممتاز|We go to the supermarket on Saturday.`,`
+How much is it?|بكم هذا؟
+It's ten dirhams.|إنه بعشرة دراهم.
+I'd like two kilos of oranges, please.|أريد كيلوغرامين من البرتقال من فضلك.
+Here you are.|تفضلي.
+Do you have bread?|هل عندك خبز؟
+That's too expensive!|هذا غالٍ جدًا!`);
+
+T('cinema',3,'At the cinema','في السينما','🎬',`
+🎬|cinema|سينما|Let's go to the cinema!
+🎞️|film|فيلم|The film is funny.
+🎟️|ticket|تذكرة|One ticket, please.
+💺|seat|مقعد|My seat is number twelve.
+🎦|screen|شاشة|The screen is very big.
+🍿|popcorn|فشار|I eat popcorn at the cinema.
+🎭|actor|ممثل|He is a famous actor.
+🐭|cartoon|رسوم متحركة|I watch a cartoon.
+😂|comedy|كوميديا|A comedy makes us laugh.
+👻|scary|مخيف|The film is scary!
+🤣|funny|مضحك|The film is very funny.
+🧍|queue|طابور|Wait in the queue.
+🤫|quiet|هادئ|Please be quiet in the cinema.`,`
+Two tickets, please.|تذكرتان من فضلك.
+What time does the film start?|متى يبدأ الفيلم؟
+I want popcorn and juice.|أريد فشارًا وعصيرًا.
+That was a great film!|كان فيلمًا رائعًا!`);
+
+T('countries',4,'Countries','البلدان','🌍',`
+🇲🇦|Morocco|المغرب|I am from Morocco.
+🇩🇿|Algeria|الجزائر|Algeria is next to Morocco.
+🇹🇳|Tunisia|تونس|Tunisia is in North Africa.
+🇪🇬|Egypt|مصر|Egypt has the pyramids.
+🇸🇦|Saudi Arabia|السعودية|Mecca is in Saudi Arabia.
+🇹🇷|Turkey|تركيا|Istanbul is in Turkey.
+🇫🇷|France|فرنسا|People speak French in France.
+🇪🇸|Spain|إسبانيا|Spain is near Morocco.
+🇬🇧|England|إنجلترا|London is in England.
+🇺🇸|USA|الولايات المتحدة|New York is in the USA.
+🇨🇦|Canada|كندا|Canada is very big and cold.
+🇧🇷|Brazil|البرازيل|People in Brazil love football.
+🇨🇳|China|الصين|China has many people.
+🇯🇵|Japan|اليابان|Japan is in Asia.
+🇮🇳|India|الهند|India is a big country.
+🇩🇪|Germany|ألمانيا|Germany makes cars.
+🇮🇹|Italy|إيطاليا|Pizza comes from Italy.`,`
+Where are you from?|من أين أنتِ؟
+I'm from Morocco. I'm Moroccan.|أنا من المغرب. أنا مغربية.
+What language do they speak in Spain?|ما اللغة التي يتحدثون بها في إسبانيا؟
+They speak Spanish.|يتحدثون الإسبانية.`);
+
+T('jobs',4,'Jobs','المهن','👩‍⚕️',`
+👩‍🏫|teacher|معلم|A teacher works in a school.
+👨‍⚕️|doctor|طبيب|The doctor helps sick people.
+👩‍⚕️|nurse|ممرضة|The nurse is kind.
+👮|police officer|شرطي|The police officer helps us.
+👨‍🚒|firefighter|رجل إطفاء|The firefighter is brave.
+👨‍🌾|farmer|فلاح|The farmer grows vegetables.
+👨‍🍳|chef|طباخ|The chef cooks tagine.
+👩‍✈️|pilot|طيار|The pilot flies the plane.
+🚚|driver|سائق|The driver drives the truck.
+👷|engineer|مهندس|The engineer builds bridges.
+🪥|dentist|طبيب أسنان|The dentist checks my teeth.
+🥖|baker|خباز|The baker makes bread.
+💊|pharmacist|صيدلي|The pharmacist gives medicine.
+🧑‍🎨|artist|فنان|The artist paints pictures.
+🧑‍🔬|scientist|عالم|The scientist works in a lab.
+🧑‍🔧|mechanic|ميكانيكي|The mechanic fixes cars.
+🧑‍💻|programmer|مبرمج|The programmer makes apps.`,`
+What do you want to be?|ماذا تريدين أن تصبحي؟
+I want to be a doctor.|أريد أن أصبح طبيبة.
+What does your father do?|ماذا يعمل والدك؟
+He is a teacher.|إنه معلم.`);
+
+T('tech',4,'Technology','التكنولوجيا','💻',`
+📱|phone|هاتف|Call me on my phone.
+💻|laptop|حاسوب محمول|I do homework on my laptop.
+🖥️|computer|حاسوب|The computer is on.
+📲|tablet|لوحة إلكترونية|I read stories on a tablet.
+🌐|internet|الإنترنت|The internet is slow today.
+⌨️|keyboard|لوحة المفاتيح|Type with the keyboard.
+🖱️|mouse|فأرة الحاسوب|Click with the mouse.
+📷|camera|كاميرا|Smile for the camera!
+🎧|headphones|سماعات|I listen with headphones.
+🔋|battery|بطارية|My battery is low.
+🔌|charger|شاحن|Where is my charger?
+🤖|robot|روبوت|The robot can talk.
+🎮|video game|لعبة فيديو|I play a video game.
+📧|email|بريد إلكتروني|Send me an email.
+🔑|password|كلمة السر|Don't tell anyone your password!
+📶|Wi-Fi|واي فاي|What's the Wi-Fi password?`,`
+Can I use your phone?|هل يمكنني استخدام هاتفك؟
+Turn on the computer.|شغّلي الحاسوب.
+Turn off the TV.|أطفئي التلفاز.
+My phone has no battery.|هاتفي بدون بطارية.`);
+
+T('science',4,'Science','العلوم','🔬',`
+☀️|sun|شمس|The sun is a star.
+🌙|moon|قمر|The moon shines at night.
+⭐|star|نجمة|I see a star in the sky.
+🪐|planet|كوكب|Saturn is a planet with rings.
+🌍|Earth|الأرض|We live on Earth.
+🌬️|air|هواء|We need air to breathe.
+🔥|fire|نار|Fire is hot.
+🌱|plant|نبتة|The plant needs water.
+🫘|seed|بذرة|A tree grows from a seed.
+🧲|magnet|مغناطيس|A magnet pulls metal.
+🧪|experiment|تجربة|We do an experiment in class.
+🔬|microscope|مجهر|Look in the microscope.
+🚀|rocket|صاروخ|The rocket goes to space.
+⚡|electricity|كهرباء|The lamp needs electricity.
+🪨|rock|صخرة|This rock is very old.`,`
+Water boils at 100 degrees.|يغلي الماء عند مئة درجة.
+The Earth goes around the sun.|تدور الأرض حول الشمس.
+Plants need sun and water.|تحتاج النباتات إلى الشمس والماء.
+What is it made of?|مما هو مصنوع؟`);
+
+T('faith',4,'Religions and celebrations','الأديان والأعياد','🕌',`
+🕌|mosque|مسجد|We pray in the mosque.
+🤲|prayer|صلاة|There are five prayers every day.
+📖|Quran|القرآن|I read the Quran.
+🏮|Ramadan|رمضان|We fast in Ramadan.
+🌄|fasting|الصيام|We stop fasting at sunset.
+🥣|iftar|الإفطار|We eat iftar with the family.
+🎉|Eid|العيد|Eid Mubarak! Happy Eid!
+🎁|gift|هدية|I got a gift for Eid.
+💝|charity|صدقة|Charity helps poor people.
+🕋|Kaaba|الكعبة|The Kaaba is in Mecca.
+⛪|church|كنيسة|Christians pray in a church.
+🕍|synagogue|كنيس|Jews pray in a synagogue.
+☮️|peace|سلام|Assalamu alaikum means peace be upon you.
+💛|kindness|اللطف|Kindness makes people happy.`,`
+Ramadan Mubarak!|رمضان مبارك!
+Eid Mubarak! Happy Eid!|عيد مبارك سعيد!
+We break our fast at sunset.|نفطر عند غروب الشمس.
+Friday is a special day for Muslims.|الجمعة يوم مميز عند المسلمين.
+We respect all religions.|نحترم جميع الأديان.`);
+
+T('routine',2,'Daily routines','الروتين اليومي','🌞',`
+⏰|wake up|أستيقظ|I wake up at seven.
+🫧|brush my teeth|أنظف أسناني|I brush my teeth every morning.
+🚿|take a shower|أستحم|I take a shower.
+👚|get dressed|ألبس ملابسي|I get dressed for school.
+🥣|have breakfast|أتناول الفطور|I have breakfast with my family.
+🚸|go to school|أذهب إلى المدرسة|I go to school at eight.
+🍝|have lunch|أتناول الغداء|I have lunch at one o'clock.
+🏡|come home|أعود إلى البيت|I come home at five.
+📒|do my homework|أنجز واجباتي|I do my homework in my room.
+🛋️|watch TV|أشاهد التلفاز|I watch TV after dinner.
+💤|go to bed|أذهب إلى السرير|I go to bed at nine.`,`
+What time do you wake up?|في أي ساعة تستيقظين؟
+First I wake up, then I have breakfast.|أولًا أستيقظ، ثم أتناول الفطور.
+Every day I go to school.|كل يوم أذهب إلى المدرسة.
+On Sunday I don't go to school.|يوم الأحد لا أذهب إلى المدرسة.`);
+
+T('likes',2,'Likes and dislikes','ما أحب وما لا أحب','❤️',`
+❤️|love|أحب كثيرًا|I love my family.
+👍|like|يعجبني|I like ice cream.
+👎|don't like|لا يعجبني|I don't like rain.
+😖|hate|أكره|I hate cold water.
+⭐|favorite|المفضل|Blue is my favorite color.
+😋|delicious|لذيذ|This cake is delicious!
+🤢|disgusting|مقرف|This soup is disgusting!
+🤩|amazing|مدهش|The film is amazing!
+😐|boring|ممل|This game is boring.
+🎉|fun|ممتع|English is fun!`,`
+Do you like chocolate?|هل تحبين الشوكولاتة؟
+Yes, I do.|نعم، أحبها.
+No, I don't.|لا، لا أحبها.
+I like cats, but I don't like dogs.|أحب القطط، لكن لا أحب الكلاب.
+What do you like doing?|ماذا تحبين أن تفعلي؟`);
+
+T('people',2,'Describing people','وصف الأشخاص','🧑',`
+🧍|tall|طويل القامة|My father is tall.
+🧒|short|قصير|My little brother is short.
+💇‍♀️|long|طويل (للشعر)|She has long hair.
+👱‍♀️|blonde|أشقر|Her hair is blonde.
+👴|old|كبير في السن|My grandfather is old.
+👶|young|صغير السن|My sister is young.
+😄|friendly|ودود|My teacher is friendly.
+🦸|strong|قوي|My brother is strong.
+😍|beautiful|جميلة|My mother is beautiful.
+🫣|shy|خجول|I am a little shy.
+🧠|clever|ذكي|She is very clever.
+🤗|kind|لطيف|My aunt is very kind.
+🔵|blue eyes|عيون زرقاء|He has blue eyes.`,`
+What does she look like?|كيف تبدو؟
+She is tall and has long black hair.|إنها طويلة ولها شعر أسود طويل.
+He is kind and funny.|إنه لطيف ومضحك.
+I have brown eyes.|عيناي بنيتان.`);
+
+T('hobby',3,'Hobbies and sports','الهوايات والرياضة','⚽',`
+⚽|football|كرة القدم|I play football with my brother.
+🏀|basketball|كرة السلة|Basketball is fun.
+🎾|tennis|التنس|She plays tennis.
+🏐|volleyball|الكرة الطائرة|We play volleyball at the beach.
+🩱|swimming|السباحة|I love swimming.
+🚴|cycling|ركوب الدراجات|Cycling is good exercise.
+🥋|karate|الكاراتيه|My cousin does karate.
+♟️|chess|الشطرنج|Chess is a clever game.
+📗|reading|القراءة|My hobby is reading.
+🖌️|painting|الرسم بالألوان|I like painting flowers.
+🎸|guitar|القيثارة|I play the guitar.
+🏃‍♀️|running|الجري|Running makes me strong.
+🎣|fishing|صيد السمك|My grandfather likes fishing.`,`
+What's your hobby?|ما هوايتك؟
+My hobby is drawing.|هوايتي هي الرسم.
+Do you play football?|هل تلعبين كرة القدم؟
+I play tennis on Saturday.|ألعب التنس يوم السبت.`);
+
+T('town',3,'Places in town','أماكن في المدينة','🏙️',`
+🏦|bank|بنك|The bank is next to the café.
+🏥|hospital|مستشفى|The doctor works in the hospital.
+⚕️|pharmacy|صيدلية|Buy medicine at the pharmacy.
+🏤|post office|مكتب البريد|I send a letter at the post office.
+☕|café|مقهى|We drink tea at the café.
+🍕|restaurant|مطعم|Let's eat at the restaurant.
+🏞️|park|حديقة عمومية|I play in the park.
+🏪|shop|متجر|The shop is open.
+🥐|bakery|مخبزة|I buy bread at the bakery.
+🏟️|stadium|ملعب|We watch football at the stadium.
+🏛️|museum|متحف|The museum is very old.
+🚉|train station|محطة القطار|The train station is busy.
+🌊|beach|شاطئ|We swim at the beach.
+🧺|market|سوق|We buy vegetables at the market.`,`
+Is there a bank near here?|هل يوجد بنك قريب من هنا؟
+The park is opposite the school.|الحديقة مقابل المدرسة.
+Let's go to the park!|لنذهب إلى الحديقة!
+Where is the train station?|أين محطة القطار؟`);
+
+T('health',4,'Health and illnesses','الصحة والأمراض','🩺',`
+🤒|fever|حمى|I have a fever.
+🤧|cold|زكام|I have a cold.
+😷|cough|سعال|I have a bad cough.
+🤕|headache|صداع|I have a headache.
+😬|toothache|ألم الأسنان|I have a toothache.
+😣|stomachache|ألم البطن|I have a stomachache.
+💊|medicine|دواء|Take your medicine.
+🩹|plaster|ضمادة لاصقة|Put a plaster on the cut.
+🌡️|thermometer|ميزان الحرارة|The thermometer shows 38 degrees.
+💉|injection|حقنة|The injection hurts a little.
+😴|rest|راحة|You need to rest.
+🥗|healthy|صحي|Vegetables are healthy.
+🧼|soap|صابون|Wash your hands with soap.`,`
+What's the matter?|ما بكِ؟
+I don't feel well.|لا أشعر أنني بخير.
+I have a headache.|عندي صداع.
+Get well soon!|أتمنى لكِ الشفاء العاجل!
+You should drink water and rest.|يجب أن تشربي الماء وترتاحي.`);
+
+T('islam',5,'My religion: Islam','ديني: الإسلام','☪️',`
+☝️|Allah|الله|We believe in Allah, the One God.
+📖|the Quran|القرآن الكريم|The Quran is the holy book of Islam.
+📜|the Prophet|النبي محمد ﷺ|The Prophet Muhammad, peace be upon him, was kind to everyone.
+🖐️|five pillars|أركان الإسلام الخمسة|Islam has five pillars.
+🗣️|Shahada|الشهادة|The Shahada is the first pillar of Islam.
+🤲|prayer|الصلاة|Muslims pray five times a day.
+💧|wudu|الوضوء|We make wudu before we pray.
+🌙|fasting|الصيام|We fast in the month of Ramadan.
+💰|zakat|الزكاة|Zakat helps people who are poor.
+🧳|Hajj|الحج|Hajj is the journey to Mecca.
+🕋|the Kaaba|الكعبة المشرفة|Muslims face the Kaaba when they pray.
+🕌|mosque|المسجد|We pray together in the mosque.
+🤍|dua|الدعاء|I make dua for my family.
+🕰️|Friday prayer|صلاة الجمعة|My father goes to the Friday prayer.`,`
+Assalamu alaikum. Peace be upon you.|السلام عليكم
+Wa alaikum assalam. And peace be upon you too.|وعليكم السلام
+Bismillah. In the name of Allah.|بسم الله
+Alhamdulillah. All praise is for Allah.|الحمد لله
+InshaAllah. If Allah wills.|إن شاء الله
+MashaAllah. Allah has willed it.|ما شاء الله
+JazakAllahu khairan. May Allah reward you with good.|جزاك الله خيرًا
+I say Bismillah before I eat.|أقول بسم الله قبل أن آكل.`);
+
+T('values',5,'Good values','القيم الحسنة','💛',`
+✅|honest|صادق|An honest person always tells the truth.
+💗|kind|لطيف|Be kind to people and animals.
+🤝|friendship|الصداقة|Friendship means caring for each other.
+🛡️|loyal|وفيّ|A loyal friend stays with you in hard times.
+🙌|help|يساعد|I help my mother in the kitchen.
+🍪|share|يشارك|I share my snack with my friend.
+⏳|patient|صبور|Be patient and wait your turn.
+🕊️|forgive|يسامح|It is good to forgive others.
+🙏|grateful|شاكر|I am grateful for my family.
+🎁|generous|كريم|My grandfather is very generous.
+🤞|promise|وعد|A good person keeps a promise.
+🦁|brave|شجاع|Be brave and tell the truth.
+😊|polite|مهذب|A polite person says please and thank you.
+🌍|good person|إنسان طيب|I want to be a good person.`,`
+Always tell the truth.|قولي الحقيقة دائمًا.
+A friend in need is a friend indeed.|الصديق وقت الضيق.
+Treat others the way you want to be treated.|عامِلي الناس كما تحبين أن يعاملوك.
+Can I help you?|هل يمكنني مساعدتك؟
+I'm sorry. It was my mistake.|أنا آسفة، كان ذلك خطئي.
+Your smile to your brother is charity.|تبسمك في وجه أخيك صدقة.`);
+
+T('respect',5,'Respecting parents and elders','احترام الوالدين والكبار','👵',`
+🙇|respect|يحترم|I respect my parents.
+👂|listen to|يستمع إلى|I listen to my mother and father.
+🫶|obey|يطيع|I obey my parents.
+👴|elders|الكبار|We respect our elders.
+🪑|give your seat|يعطي مقعده|Give your seat to an old man on the bus.
+🛍️|carry|يحمل|I carry the bags for my grandmother.
+🗣️|speak gently|يتكلم بلطف|Speak gently to your parents.
+🤗|hug|يعانق|I hug my grandmother.
+🚶‍♀️|visit|يزور|We visit our grandparents every Friday.
+💐|thank|يشكر|Thank your parents every day.
+🫖|serve|يقدّم|I serve tea to the guests.
+😇|good manners|حسن الخلق|Good manners make our parents happy.`,`
+Thank you, Mom. I love you.|شكرًا يا أمي، أحبك.
+Can I help you, Grandma?|هل يمكنني مساعدتك يا جدتي؟
+Please sit here, sir.|تفضل بالجلوس هنا يا سيدي.
+Good morning, Dad. Did you sleep well?|صباح الخير يا أبي، هل نمت جيدًا؟
+Paradise is under the feet of mothers.|الجنة تحت أقدام الأمهات.`);
+
+T('clean',5,'Being clean','النظافة','🧼',`
+🧼|wash my hands|أغسل يدي|I wash my hands before I eat.
+🪥|toothbrush|فرشاة الأسنان|I brush my teeth with my toothbrush.
+😁|brush my teeth|أنظف أسناني|I brush my teeth two times a day.
+🚿|shower|الدش|I take a shower every day.
+🧴|shampoo|شامبو|I wash my hair with shampoo.
+✂️|cut my nails|أقص أظافري|I cut my nails every week.
+🪮|comb|مشط|I comb my hair in the morning.
+👕|clean clothes|ملابس نظيفة|I wear clean clothes.
+🧹|tidy|مرتب|My room is tidy.
+🗑️|rubbish bin|سلة المهملات|Put the rubbish in the bin.
+🦠|germs|الجراثيم|Soap kills germs.
+🤧|cover your mouth|غطّي فمك|Cover your mouth when you cough.`,`
+Cleanliness is half of faith.|الطهور شطر الإيمان.
+Wash your hands with soap and water.|اغسلي يديك بالماء والصابون.
+Did you brush your teeth?|هل نظفتِ أسنانك؟
+Let's clean our room together.|لننظف غرفتنا معًا.`);
+
+T('dream',5,'My dreams and future','أحلامي ومستقبلي','🚀',`
+💭|dream|حلم|My dream is to be a doctor.
+🎯|goal|هدف|My goal is to speak English well.
+🔮|future|المستقبل|I study hard for my future.
+📚|study hard|أدرس بجد|I study hard every day.
+🏋️|practice|أتدرب|I practice English every day.
+🚫|never give up|لا تستسلمي أبدًا|Never give up on your dream!
+✨|believe in yourself|ثقي بنفسك|Always believe in yourself.
+🎓|university|الجامعة|I want to go to university.
+🌱|grow up|أكبر|When I grow up, I want to be a teacher.
+🏆|succeed|ينجح|If you work hard, you will succeed.
+🗺️|plan|خطة|I have a plan for my future.
+🌟|become|يصبح|I want to become a pilot.`,`
+What do you want to be when you grow up?|ماذا تريدين أن تصبحي عندما تكبرين؟
+When I grow up, I want to be a doctor.|عندما أكبر أريد أن أصبح طبيبة.
+I want to help people.|أريد أن أساعد الناس.
+Step by step, I will reach my dream.|خطوة بخطوة سأحقق حلمي.`);
+
+const TRIV=`
+📅|How many days are in a week?|كم يومًا في الأسبوع؟|seven|five|ten|twelve
+🐪|Which animal lives in the desert?|أي حيوان يعيش في الصحراء؟|a camel|a fish|a frog|a penguin
+☀️|What color is the sky on a sunny day?|ما لون السماء في يوم مشمس؟|blue|green|red|black
+🍌|Which one is a fruit?|أيها فاكهة؟|a banana|a carrot|an onion|a potato
+🗼|Where is the Eiffel Tower?|أين يوجد برج إيفل؟|France|Egypt|Japan|Brazil
+🐝|What do bees make?|ماذا يصنع النحل؟|honey|milk|bread|juice
+🕷️|How many legs does a spider have?|كم رجلًا للعنكبوت؟|eight|six|four|ten
+🌍|Which planet do we live on?|على أي كوكب نعيش؟|Earth|Mars|the Moon|the Sun
+✂️|What do we use to cut paper?|ماذا نستعمل لقص الورق؟|scissors|a ruler|an eraser|a pen
+🏥|Who helps sick people?|من يساعد المرضى؟|a doctor|a pilot|a farmer|a baker
+📆|What day comes after Tuesday?|ما اليوم الذي يأتي بعد الثلاثاء؟|Wednesday|Monday|Friday|Sunday
+🐘|Which animal is the biggest?|أي حيوان هو الأكبر؟|an elephant|a cat|a rabbit|a bee
+🇲🇦|What is the capital of Morocco?|ما عاصمة المغرب؟|Rabat|Paris|Cairo|Madrid
+🎁|Someone gives you a gift. What do you say?|أعطاك شخص هدية. ماذا تقولين؟|Thank you!|Goodbye!|Good night!|Sorry!
+❄️|What month comes after January?|ما الشهر الذي يأتي بعد يناير؟|February|March|December|June
+➕|What is five plus five?|كم يساوي خمسة زائد خمسة؟|ten|eight|twelve|fifteen
+🧊|Water turns into ice when it is very...|يتحول الماء إلى جليد عندما يكون الجو...|cold|hot|sunny|windy
+🕊️|Which one can fly?|أيها يستطيع الطيران؟|a bird|a fish|a cow|a horse
+🌃|What do we see in the sky at night?|ماذا نرى في السماء ليلًا؟|the moon|the sun|a rainbow|a car
+🔺|Where are the pyramids?|أين توجد الأهرامات؟|Egypt|Canada|Japan|Italy
+🥕|Which one is a vegetable?|أيها من الخضر؟|a carrot|an apple|grapes|a mango
+🗓️|How many months are in a year?|كم شهرًا في السنة؟|twelve|ten|seven|thirty
+🎨|Red and yellow make...|الأحمر والأصفر يعطيان...|orange|green|purple|blue
+🔥|What is the opposite of hot?|ما عكس حار؟|cold|big|happy|fast
+⛄|In which season is it cold?|في أي فصل يكون الجو باردًا؟|winter|summer|spring|autumn
+👟|What do you wear on your feet?|ماذا تلبسين في قدميك؟|shoes|a hat|gloves|a scarf
+💊|What does a pharmacist give you?|ماذا يعطيك الصيدلي؟|medicine|tickets|bread|popcorn
+🐄|Which animal says moo?|أي حيوان يقول موو؟|a cow|a dog|a cat|a lion
+🕋|Where is the Kaaba?|أين توجد الكعبة؟|in Mecca|in Rabat|in London|in Tokyo
+🌅|In Ramadan, what is the meal at sunset called?|في رمضان، ما اسم الوجبة عند الغروب؟|iftar|breakfast|lunch|popcorn
+🗺️|Which country is next to Morocco?|أي بلد يجاور المغرب؟|Algeria|Japan|Brazil|Canada
+🖐️|How many fingers are on two hands?|كم إصبعًا في اليدين؟|ten|five|eight|twenty
+🦒|Which animal has a very long neck?|أي حيوان له عنق طويل جدًا؟|a giraffe|a frog|a fish|a sheep
+🚦|At the traffic lights, red means...|في إشارات المرور، الأحمر يعني...|stop|go|run|jump
+👩‍🏫|Who works in a school?|من يعمل في المدرسة؟|a teacher|a farmer|a pilot|a chef`.trim().split('\n').map(l=>{const f=l.split('|');return{pic:f[0],q:f[1],ar:f[2],a:f.slice(3)}});
+
+const STORIES=[
+{id:'wallet',pic:'👛',title:'The lost wallet',ar:'المحفظة الضائعة',val:'Honesty · الصدق',s:[
+['Salma walks to school in the morning.','تمشي سلمى إلى المدرسة في الصباح.'],
+['She sees a wallet on the street.','ترى محفظة نقود في الشارع.'],
+['There is a lot of money in it.','فيها الكثير من المال.'],
+['Salma does not take the money.','لا تأخذ سلمى المال.'],
+['She gives the wallet to her teacher.','تعطي المحفظة لمعلمتها.'],
+['The teacher finds the owner. He is an old man.','تجد المعلمة صاحب المحفظة. إنه رجل مسن.'],
+['The old man is very happy. He says, "Thank you! You are an honest girl."','الرجل المسن سعيد جدًا. يقول: "شكرًا لك! أنتِ فتاة صادقة."'],
+['Salma smiles and says, "Alhamdulillah."','تبتسم سلمى وتقول: "الحمد لله."']],q:[
+['What does Salma find?','ماذا تجد سلمى؟','a wallet','a cat','a book','a phone'],
+['Who does she give it to?','لمن تعطيها؟','her teacher','her brother','a doctor','her friend'],
+['Who is the owner?','من صاحب المحفظة؟','an old man','a little girl','the teacher','a police officer'],
+['What kind of girl is Salma?','ما صفة سلمى؟','honest','angry','lazy','scared']]},
+{id:'grandma',pic:'👵',title:'Helping Grandma',ar:'مساعدة الجدة',val:'Respecting elders · احترام الكبار',s:[
+['It is Friday. Yasmine visits her grandmother.','اليوم هو الجمعة. تزور ياسمين جدتها.'],
+['Grandma is old and tired today.','الجدة كبيرة في السن ومتعبة اليوم.'],
+['Yasmine cleans the kitchen and washes the dishes.','تنظف ياسمين المطبخ وتغسل الصحون.'],
+['Then she makes mint tea for Grandma.','ثم تحضّر شاي النعناع لجدتها.'],
+['She sits next to Grandma and reads her a story.','تجلس بجانب جدتها وتقرأ لها قصة.'],
+['Grandma hugs Yasmine and makes dua for her.','تعانق الجدة ياسمين وتدعو لها.'],
+['Yasmine feels happy because she helped.','تشعر ياسمين بالسعادة لأنها ساعدت.']],q:[
+['What day is it?','ما اليوم؟','Friday','Monday','Sunday','Tuesday'],
+['Why does Grandma need help?','لماذا تحتاج الجدة إلى المساعدة؟','She is tired.','She is angry.','She is at school.','She is hungry.'],
+['What does Yasmine make?','ماذا تحضّر ياسمين؟','mint tea','a cake','juice','soup'],
+['How does Yasmine feel?','كيف تشعر ياسمين؟','happy','sad','bored','scared']]},
+{id:'friend',pic:'🤝',title:'A true friend',ar:'الصديق الحقيقي',val:'Friendship and loyalty · الصداقة والوفاء',s:[
+['Adam and Rayan are best friends.','آدم وريان صديقان مقربان.'],
+['One day, Rayan falls down in the playground.','في يوم من الأيام، يسقط ريان في ساحة اللعب.'],
+['His leg hurts and he starts to cry.','تؤلمه ساقه ويبدأ في البكاء.'],
+['Some children laugh, but Adam does not laugh.','بعض الأطفال يضحكون، لكن آدم لا يضحك.'],
+['Adam helps Rayan to stand up and carries his bag.','يساعد آدم ريان على الوقوف ويحمل حقيبته.'],
+['The teacher says, "A true friend helps you in hard times."','تقول المعلمة: "الصديق الحقيقي يساعدك في الأوقات الصعبة."'],
+['Rayan smiles. "Thank you, Adam. You are a loyal friend."','يبتسم ريان: "شكرًا يا آدم. أنت صديق وفيّ."']],q:[
+['Where does Rayan fall?','أين يسقط ريان؟','in the playground','in the kitchen','in the library','at the beach'],
+['What hurts?','ماذا يؤلمه؟','his leg','his head','his hand','his tooth'],
+['What does Adam carry?','ماذا يحمل آدم؟',"Rayan's bag",'a cake','a ball','a book'],
+['What kind of friend is Adam?','أي نوع من الأصدقاء هو آدم؟','a loyal friend','a lazy friend','an angry friend','a bad friend']]},
+{id:'nour',pic:'👩‍⚕️',title:'Nour’s dream',ar:'حلم نور',val:'Following your dream · السعي وراء الحلم',s:[
+['Nour is eleven years old. She lives in Morocco.','نور عمرها إحدى عشرة سنة. تعيش في المغرب.'],
+['Her dream is to become a doctor.','حلمها أن تصبح طبيبة.'],
+['Every day, she studies English and science.','كل يوم تدرس الإنجليزية والعلوم.'],
+['Sometimes the lessons are hard, but she never gives up.','أحيانًا تكون الدروس صعبة، لكنها لا تستسلم أبدًا.'],
+['She says "Bismillah" and starts her homework.','تقول "بسم الله" وتبدأ واجباتها.'],
+['Her mother says, "Work hard and believe in yourself."','تقول أمها: "اجتهدي وثقي بنفسك."'],
+['One day, InshaAllah, Nour will help many people.','يومًا ما، إن شاء الله، ستساعد نور الكثير من الناس.']],q:[
+['How old is Nour?','كم عمر نور؟','eleven','seven','fifteen','twenty'],
+['What is her dream?','ما حلمها؟','to become a doctor','to become a pilot','to become a chef','to become a farmer'],
+['What does she say before her homework?','ماذا تقول قبل واجباتها؟','Bismillah','Goodbye','Good night','Sorry'],
+['What does her mother say?','ماذا تقول أمها؟','Believe in yourself.','Go to sleep.','Stop studying.','Watch TV.']]},
+{id:'ramadan',pic:'🏮',title:'Ramadan at home',ar:'رمضان في البيت',val:'Sharing and kindness · المشاركة واللطف',s:[
+['It is Ramadan. Amina’s family is fasting.','إنه رمضان. عائلة أمينة صائمة.'],
+['They do not eat or drink from dawn to sunset.','لا يأكلون ولا يشربون من الفجر إلى غروب الشمس.'],
+['At sunset, the family sits together at the table.','عند غروب الشمس، تجلس العائلة معًا حول المائدة.'],
+['They say "Bismillah", eat dates and drink milk.','يقولون "بسم الله"، ويأكلون التمر ويشربون الحليب.'],
+['Then they eat harira, a Moroccan soup.','ثم يأكلون الحريرة، وهي حساء مغربي.'],
+['Amina takes a plate of food to the old neighbour.','تأخذ أمينة طبقًا من الطعام إلى الجار المسن.'],
+['Ramadan is a month of sharing and kindness.','رمضان شهر المشاركة واللطف.']],q:[
+['When does the family eat?','متى تأكل العائلة؟','at sunset','at noon','in the morning',"at ten o'clock"],
+['What do they eat first?','ماذا يأكلون أولًا؟','dates','pizza','cake','popcorn'],
+['What is harira?','ما هي الحريرة؟','a soup','a drink','a game','a song'],
+['Who gets a plate of food?','من يحصل على طبق من الطعام؟','the old neighbour','the teacher','the cat','the doctor']]},
+{id:'clean',pic:'🧼',title:'Clean and fresh',ar:'نظيف ومنتعش',val:'Cleanliness · النظافة',s:[
+['Every morning, Hamza wakes up early.','كل صباح، يستيقظ حمزة باكرًا.'],
+['He washes his face and brushes his teeth.','يغسل وجهه وينظف أسنانه.'],
+['He combs his hair and wears clean clothes.','يمشط شعره ويلبس ملابس نظيفة.'],
+['Before he eats, he washes his hands with soap.','قبل أن يأكل، يغسل يديه بالصابون.'],
+['After school, he keeps his room tidy.','بعد المدرسة، يحافظ على غرفته مرتبة.'],
+['Before he prays, he makes wudu.','قبل أن يصلي، يتوضأ.'],
+['Hamza feels fresh and happy all day.','يشعر حمزة بالانتعاش والسعادة طوال اليوم.']],q:[
+['What does Hamza do with his teeth?','ماذا يفعل حمزة بأسنانه؟','He brushes them.','He cuts them.','He paints them.','He hides them.'],
+['What does he use to wash his hands?','بماذا يغسل يديه؟','soap','milk','juice','sand'],
+['What does he do before he prays?','ماذا يفعل قبل أن يصلي؟','He makes wudu.','He eats cake.','He calls a friend.','He draws a cat.'],
+['How does Hamza feel?','كيف يشعر حمزة؟','fresh and happy','tired and sad','angry','bored']]}];
+const STO={};STORIES.forEach(s=>STO[s.id]=s);
+
+const ALL=TOPICS.flatMap(t=>t.w.map((w,i)=>Object.assign({},w,{t:t.id,i})));
+const TOTAL=ALL.length;
+
+/* ---------- state ---------- */
+const KEY='englishland.v1';
+const S={style:'auto',dream:null,voice:'',name:'',stars:{},heard:{},bonus:0,streak:0,last:'',day:{d:'',h:0,q:0,g:0,c:0},best:{},accent:'en-US',slow:false,arabic:true};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ds=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const today=()=>ds(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+function dayCheck(){if(!S.day||S.day.d!==today())S.day={d:today(),h:0,q:0,g:0,c:0}}
+function activeToday(){const t=today();if(S.last===t)return;S.streak=S.last===yest()?S.streak+1:1;S.last=t}
+const streak=()=>(S.last===today()||S.last===yest())?S.streak:0;
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0)+S.bonus;
+const heardCount=()=>Object.keys(S.heard).length;
+const rank=n=>n<10?['Beginner','مبتدئة']:n<30?['Explorer','مستكشفة']:n<60?['Star student','تلميذة نجمة']:n<100?['English hero','بطلة الإنجليزية']:['English champion','بطلة الأبطال'];
+const fillName=s=>s.replace(/\{name\}/g,S.name||'Amira');
+
+/* ---------- sound ---------- */
+const synth=window.speechSynthesis;let voices=[];
+const loadV=()=>{try{voices=synth.getVoices()||[]}catch(e){}};
+if(synth){loadV();try{synth.addEventListener('voiceschanged',()=>{loadV();const v=$('#vce');if(v)v.innerHTML=voiceOpts()})}catch(e){}}
+function voiceOpts(){const en=enVoices();return`<option value="">Most natural voice (automatic)</option>`+en.filter(v=>!BAD.test(v.name)).map(v=>`<option value="${esc(v.name)}"${v.name===S.voice?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google)\s/,''))} · ${esc(v.lang)}</option>`).join('')}
+const BAD=/espeak|robot|fred|albert|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|grandma|grandpa|eddy|flo\b|reed|rocko|sandy|shelley|desktop/i;
+const FEM=/female|woman|samantha|karen|moira|tessa|serena|kate|susan|martha|fiona|victoria|allison|ava|zira|hazel|libby|sonia|aria|jenny|michelle|emma|natasha|clara|joanna|salli|kimberly|ivy|zoe|amy|nicky/i;
+const MAL=/\bmale\b|daniel|alex\b|david|mark|guy|ryan|thomas|george|james|oliver|arthur|rishi|aaron|gordon|matthew|joey|justin|brian|william|tom\b/i;
+function vscore(v){const n=v.name;let s=0;const st=S.style||'auto';if((st==='woman'||st==='girl')&&FEM.test(n))s+=70;if((st==='man'||st==='boy')&&MAL.test(n)&&!/female/i.test(n))s+=70;if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=20;if(/enhanced|premium|siri/i.test(n))s+=50;if(/google/i.test(n))s+=40;if(/samantha|ava|allison|susan|zoe|serena|daniel|karen|moira|tessa|aria|jenny|libby|sonia|emma|michelle|ana|martha|arthur/i.test(n))s+=20;if(BAD.test(n))s-=100;if(v.lang.replace('_','-').toLowerCase()===S.accent.toLowerCase())s+=30;return s}
+const enVoices=()=>voices.filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a));
+function voice(){const en=enVoices();if(S.voice){const c=en.find(v=>v.name===S.voice);if(c)return c}return en[0]||null}
+const clean=t=>fillName(t).replace(/[^\p{L}\p{N}\s'.,!?:\-]/gu,' ').trim();
+function mkU(t,slow){const u=new SpeechSynthesisUtterance(clean(t));const v=voice();if(v)u.voice=v;u.lang=v?v.lang:S.accent;u.rate=(slow||S.slow)?0.72:0.95;u.pitch=(S.style==='girl'||S.style==='boy')?1.35:1;return u}
+function say(list,slow){
+ if(!synth){toast('Sound needs Chrome, Safari or Edge on this device.');return}
+ try{synth.cancel();[].concat(list).filter(Boolean).forEach(x=>synth.speak(mkU(x,slow)))}catch(e){}
+}
+let AC;
+function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,659,784]:[330,262]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.2,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.25);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(){const cs=['#ff5a4e','#2a7bff','#ffcf2e','#11a15f','#7b4dff','#ff7eb6'];for(let i=0;i<46;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=rnd(cs);s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3300)}}
+
+/* ---------- helpers ---------- */
+const ico=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+function pic(p){if(p[0]==='#')return`<span class="sw" style="background:${p}"></span>`;if(/^[A-Za-z0-9:]+$/.test(p))return`<span class="tx">${esc(p)}</span>`;return`<span class="em">${p}</span>`}
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const hasWord=(ex,en)=>new RegExp('(^|[^A-Za-z])'+reEsc(en)+'(?![A-Za-z])','i').test(ex);
+function hl(ex,en){const e=esc(fillName(ex));return e.replace(new RegExp('(^|[^A-Za-z])('+reEsc(esc(en))+')(?![A-Za-z])','i'),'$1<mark>$2</mark>')}
+function blank(ex,en){return esc(ex).replace(new RegExp('(^|[^A-Za-z])('+reEsc(esc(en))+')(?![A-Za-z])','i'),'$1<mark>_____</mark>')}
+const canSpell=w=>/^[A-Za-z]{3,9}$/.test(w.en);
+function nextTopic(){return TOPICS.find(t=>!(S.stars[t.id]>0))||TOPICS.slice().sort((a,b)=>(S.stars[a.id]||0)-(S.stars[b.id]||0))[0]}
+const heardIn=t=>t.w.filter(w=>S.heard[t.id+':'+w.en]).length;
+
+/* ---------- views ---------- */
+let V={v:'home'};let Q=null,R=null,M=null,timer=null;
+const app=$('#app');
+
+function chips(){const n=totalStars();$('#chips').innerHTML=`<span class="chip"><i>★</i>${n}</span><span class="chip hide-s">🔥 ${streak()} day${streak()===1?'':'s'}</span>${V.v!=='home'?`<button class="btn w" data-act="home" style="min-height:40px;padding:6px 14px">Home</button>`:''}`}
+
+function home(){
+ const n=totalStars(),[rk,rka]=rank(n),nt=nextTopic();
+ const ms=[['Listen to 10 words','استمعي إلى 10 كلمات',S.day.h,10],['Finish a lesson quiz','أنهي تمرين درس',S.day.q,1],['Play one game','العبي لعبة واحدة',S.day.g,1]];
+ const all=ms.every(m=>m[2]>=m[3]);
+ return`<section class="hero"><div class="wrap">
+ <div class="hi"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#owl"/></svg>
+  <div><h1>Hello, <button data-act="rename" aria-label="Change name">${esc(S.name||'friend')}</button>!</h1>
+  <p>You are an <b>${rk}</b> · <span class="ar">${rka}</span></p>${S.dream?`<p>My dream: to be <b>${esc(dreamJob())}</b> <span class="ar">حلمي</span></p>`:''}
+  <p class="ar">لنتعلم الإنجليزية معًا! اضغطي على أي صورة لتسمعي الكلمة.</p></div>
+  <div class="stats"><div class="stat"><b>${n}</b><span>stars</span></div><div class="stat"><b>${heardCount()}<small style="font-size:16px">/${TOTAL}</small></b><span>words heard</span></div><div class="stat"><b>${streak()}</b><span>day streak</span></div></div>
+  <button class="btn c cont" data-act="topic" data-id="${nt.id}">Continue: ${esc(nt.name)} →</button>
+ </div>
+ <div class="rcol"><div class="miss"><h2>Today’s missions<small class="ar">مهام اليوم · finish all three for 5 bonus stars</small></h2>
+ ${ms.map(m=>{const v=Math.min(m[2],m[3]);return`<div class="m${v>=m[3]?' done':''}"><span class="ck">${v>=m[3]?'✓':''}</span><div><b>${m[0]}</b><span class="ar">${m[1]}</span><div class="pb"><i style="width:${v/m[3]*100}%"></i></div></div><span class="n">${v}/${m[3]}</span></div>`}).join('')}
+ ${all&&!S.day.c?`<button class="btn g" data-act="claim">Collect 5 bonus stars ★</button>`:all?`<p style="margin:0;font-weight:800;color:var(--leaf)">All done today! Come back tomorrow for new missions.</p>`:''}
+ </div>${wotd()}</div></div></section>
+ <section class="sec"><div class="wrap"><div class="sh"><h2>Games</h2><span class="ar">ألعاب</span></div>
+ <div class="games">
+ ${[['trivia','#ff5a4e','🧠','Trivia quiz','10 fun questions','أسئلة ثقافية'],['rush','#2a7bff','⚡','Word rush','60 seconds, how many?','أسرع إجابة'],['mem','#7b4dff','🃏','Memory match','Match picture and word','لعبة الذاكرة'],['spell','#11a15f','🐝','Spelling bee','Hear it, build it','تهجئة الكلمات'],['clock','#e08a00','🕒','Clock challenge','Read the clock','قراءة الساعة']].map(g=>`<button class="gc" style="background:${g[1]}" data-act="game" data-g="${g[0]}"><span class="e">${g[2]}</span><b>${g[3]}</b><span>${g[4]}${S.best[g[0]]?` · best ${S.best[g[0]]}`:''}</span><span class="ar">${g[5]}</span></button>`).join('')}
+ </div></div></section>
+ ${storiesBand()}${searchBand()}
+ ${LV.map((l,i)=>`<section class="sec lvl" style="--c:${l.col}"><div class="wrap"><div class="lvh"><span class="no">${i+1}</span><h2>${l.name}</h2><span class="ar">${l.ar}</span></div>
+ <div class="tiles">${TOPICS.filter(t=>t.lvl===i+1).map(t=>{const s=S.stars[t.id]||0,h=heardIn(t);return`<button class="tile${t===nt?' new':''}" data-act="topic" data-id="${t.id}"><span class="ti">${t.icon}</span><b>${esc(t.name)}</b><span class="ar">${t.ar}</span><span class="st" aria-label="${s} of 3 stars">${starStr(s)}</span><span class="pb"><i style="width:${h/t.w.length*100}%"></i></span></button>`}).join('')}</div></div></section>`).join('')}
+ <section class="sec set"><div class="wrap"><div class="sh"><h2>Settings</h2><span class="ar">الإعدادات</span></div>
+ <div class="setg">
+ <div class="field"><label for="acc">Voice accent</label><select id="acc"><option value="en-US"${S.accent==='en-US'?' selected':''}>American English</option><option value="en-GB"${S.accent==='en-GB'?' selected':''}>British English</option></select></div>
+ <div class="field"><label for="vce">Voice</label><select id="vce">${voiceOpts()}</select><span style="font-size:14px;color:var(--mut)">Try a few and keep the most human one. Voices marked Natural, Enhanced or Google sound best.</span></div>
+ <div class="field"><label for="sty">Voice style</label><select id="sty">${[['auto','Automatic'],['woman','Woman'],['man','Man'],['girl','Girl (higher voice)'],['boy','Boy (higher voice)']].map(o=>`<option value="${o[0]}"${S.style===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><span style="font-size:14px;color:var(--mut)">Uses the voices on this device.</span></div>
+ <div class="field"><label for="spd">Speaking speed</label><select id="spd"><option value="0"${!S.slow?' selected':''}>Normal</option><option value="1"${S.slow?' selected':''}>Slow</option></select></div>
+ <div class="field"><label>Arabic help <span class="ar keep">مساعدة بالعربية</span></label><label class="tog"><input type="checkbox" id="arh"${S.arabic?' checked':''}> Show Arabic words</label></div>
+ <div class="field"><label>Sound check</label><button class="btn" data-act="test">${ico('spk')} Test the voice</button></div>
+ <div class="field"><label>Start again</label><button class="btn w" data-act="reset" id="rst">Erase my progress</button></div>
+ </div>
+ <p class="help">How to use: open a lesson, tap each picture to hear the word and the example sentence, then say it out loud. Read the sentences, then do the practice quiz to win up to 3 stars. If you hear nothing, turn up the volume and check that the phone is not on silent.</p>
+ </div></section>`;
+}
+
+function topicView(){
+ const t=TOP[V.id],s=S.stars[t.id]||0;
+ const tabs=[['learn','Learn words','الكلمات'],['phr','Sentences','الجمل']];
+ if(t.id==='family')tabs.push(['tree','Family tree','شجرة العائلة']);
+ if(t.id==='time')tabs.push(['clock','Clock','الساعة']);
+ if(t.id==='dream')tabs.push(['mydream','My dream','حلمي']);
+ tabs.push(['prac','Practice','تمارين']);
+ let body='';
+ if(V.tab==='learn')body=`<div class="bar"><p>Tap a picture to hear it. Say it out loud after the voice! <span class="ar">اضغطي على الصورة لتسمعي الكلمة، ثم كرريها بصوت عالٍ.</span></p><button class="btn" data-act="playall">${ico('spk')} Play all</button><button class="btn w" data-act="stop">Stop</button><button class="btn w" data-act="clearticks">Reset ticks</button></div>
+ <div class="cards">${t.w.map((w,i)=>`<div class="wc${S.heard[t.id+':'+w.en]?' got':''}"><button class="wbtn" data-act="say" data-i="${i}">${w.L?`<span class="L">${w.L}${w.L.toLowerCase()}</span>`:''}${pic(w.pic)}<b>${esc(w.en)}</b><span class="ar">${esc(w.ar)}</span></button><div class="ex"><span>${hl(w.ex,w.en)}</span><button class="sl" data-act="slow" data-i="${i}">Slow</button></div></div>`).join('')}</div>`;
+ else if(V.tab==='phr')body=`<p class="tip">Listen, then say each sentence 3 times. Press Record me to hear your own voice and compare. <span class="ar">استمعي ثم كرري كل جملة ثلاث مرات، وسجلي صوتك لتقارني.</span></p>
+ <div class="phs">${t.p.map((p,i)=>`<div class="ph"><button class="pl" data-act="sayp" data-i="${i}" aria-label="Play sentence">${ico('spk')}</button><div><b>${esc(fillName(p.en))}</b><span class="ar">${esc(fillName(p.ar))}</span></div><div class="pbt"><button class="sl" data-act="sayp" data-i="${i}" data-s="1">Slow</button><button class="sl rec" data-act="rec">Record me</button></div></div>`).join('')}</div>`;
+ else if(V.tab==='tree')body=treeView(t);
+ else if(V.tab==='clock')body=clockTab();
+ else if(V.tab==='mydream')body=dreamView();
+ else body=`<p class="tip">10 questions. Get 9 or 10 right for 3 stars! <span class="ar">عشرة أسئلة. أجيبي عن 9 أو 10 لتربحي 3 نجوم!</span></p>
+ <div class="prac">${[['Listen and choose','Hear a word, pick the picture'],['What is this?','See a picture, pick the word'],['Complete the sentence','Find the missing word'],['Spell it','Build the word with letters']].map(p=>`<div class="pk"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>
+ <button class="btn g" data-act="quiz" style="font-size:20px;min-height:56px">Start the quiz →</button><p style="margin:14px 0 40px;color:var(--mut);font-weight:700">Your best: <span style="color:#f2a900">${starStr(s)}</span></p>`;
+ return`<section class="th" style="--c:${t.col}"><div class="wrap"><button class="bk" data-act="home" aria-label="Back to home">${ico('back')}</button><span class="ic">${t.icon}</span><div><h1>${esc(t.name)}</h1><span class="ar">${t.ar}</span></div><div class="st">${starStr(s)}<small>${heardIn(t)} of ${t.w.length} words heard</small></div></div></section>
+ <div class="wrap" style="--c:${t.col}"><div class="tabs" role="tablist">${tabs.map(x=>`<button class="tab" role="tab" aria-selected="${V.tab===x[0]}" data-act="tab" data-tab="${x[0]}">${x[1]}<span class="ar">${x[2]}</span></button>`).join('')}</div>${body}</div>`;
+}
+
+function treeView(t){
+ const f=en=>t.w.find(w=>w.en===en);
+ const card=(w,me)=>`<button class="fm${me?' me':''}" data-act="fam" data-en="${esc(w.en)}"><span class="em">${w.pic}</span><b>${esc(w.en)}</b><span class="ar">${esc(w.ar)}</span></button>`;
+ const me={pic:'⭐',en:'me',ar:'أنا'};
+ return`<p class="tip">This is a family tree. Tap a person to hear “This is my…”. <span class="ar">هذه شجرة العائلة. اضغطي على أي شخص.</span></p><div class="tree">
+ <div class="gen" style="background:#fff6d2"><h3>Grandparents</h3>${card(f('grandfather'))}${card(f('grandmother'))}</div>
+ <div class="gen" style="background:#eaf2ff"><h3>Parents, aunt and uncle</h3>${card(f('uncle'))}${card(f('father'))}${card(f('mother'))}${card(f('aunt'))}</div>
+ <div class="gen" style="background:#e3f8ec"><h3>Children</h3>${card(f('cousin'))}${card(f('brother'))}${card(me,1)}${card(f('sister'))}${card(f('baby'))}</div></div>`;
+}
+
+const NUMS=['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+function timeText(h,m){if(m===0)return`${NUMS[h]} o'clock`;if(m===15)return`quarter past ${NUMS[h]}`;if(m===30)return`half past ${NUMS[h]}`;return`quarter to ${NUMS[h%12+1]}`}
+function clockSVG(h,m){
+ const ha=((h%12)+m/60)*30,ma=m*6;let ticks='',nums='';
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;nums+=`<text x="${100+72*Math.sin(a)}" y="${100-72*Math.cos(a)+7}" text-anchor="middle" font-family="Baloo 2,Nunito" font-weight="800" font-size="20" fill="#1c2448">${i}</text>`}
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?88:84;ticks+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+92*Math.sin(a)}" y2="${100-92*Math.cos(a)}" stroke="#1c2448" stroke-width="${i%5?1.5:3}"/>`}
+ return`<svg viewBox="0 0 200 200" role="img" aria-label="A clock"><circle cx="100" cy="100" r="97" fill="#ffcf2e"/><circle cx="100" cy="100" r="93" fill="#fff"/>${ticks}${nums}<line x1="100" y1="100" x2="${100+45*Math.sin(ha*Math.PI/180)}" y2="${100-45*Math.cos(ha*Math.PI/180)}" stroke="#ff5a4e" stroke-width="8" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+68*Math.sin(ma*Math.PI/180)}" y2="${100-68*Math.cos(ma*Math.PI/180)}" stroke="#2a7bff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#1c2448"/></svg>`;
+}
+function clockTab(){
+ const ex=[[3,0],[3,15],[3,30],[3,45]];
+ return`<p class="tip">The <b style="color:#ff5a4e">short red hand</b> shows the hour. The <b style="color:#2a7bff">long blue hand</b> shows the minutes. <span class="ar">العقرب القصير للساعات، والطويل للدقائق.</span></p>
+ <div class="clocks">${ex.map(([h,m])=>`<button class="ckc" data-act="saytime" data-h="${h}" data-m="${m}">${clockSVG(h,m)}<b>${timeText(h,m)}</b><span>${h}:${String(m).padStart(2,'0')}</span></button>`).join('')}</div>
+ <p class="tip">You can also say the numbers: 7:30 is “seven thirty” or “half past seven”. <span class="ar">يمكنك أيضًا قول الأرقام مباشرة.</span></p>
+ <button class="btn g" data-act="game" data-g="clock" style="margin-bottom:40px">Play the clock challenge →</button>`;
+}
+
+/* ---------- quiz engine ---------- */
+function others(w,pool,n){const out=[],en=new Set([w.en.toLowerCase()]),pc=new Set([w.pic]);for(const src of [pool,ALL])for(const x of shuffle(src.slice())){if(out.length>=n)return out;if(en.has(x.en.toLowerCase())||pc.has(x.pic))continue;en.add(x.en.toLowerCase());pc.add(x.pic);out.push(x)}return out}
+function mk(type,w,pool){
+ const q={type,w,auto:false};
+ if(type==='spell'){q.word=w.en.toUpperCase();let t;do{t=shuffle(q.word.split(''))}while(t.join('')===q.word&&q.word.length>2);q.tiles=t;q.built=[];q.res=null;q.speak=w.en;q.auto=true;return q}
+ if(type==='letter'){const os=others(w,TOP.abc.w,3);q.opts=shuffle([w,...os]).map(x=>({h:`<span class="lt">${x.L}${x.L.toLowerCase()}</span>`,ok:x===w,say:x.L}));q.speak=w.L;q.auto=true;return q}
+ const os=others(w,pool,3);
+ q.opts=shuffle([w,...os]).map(x=>({h:type==='listen'?pic(x.pic):esc(x.en),ok:x===w,say:x.en}));
+ if(type==='listen'){q.speak=w.en;q.auto=true}
+ return q;
+}
+function topicQuiz(t){
+ const pool=t.w,ws=shuffle(pool.slice()),qs=[];
+ let types=['listen','pic','fill','spell'];if(S.arabic)types.push('ar');if(t.id==='abc')types.push('letter');
+ for(let i=0;i<10;i++){const w=ws[i%ws.length];const ok=types.filter(tp=>(tp!=='spell'||canSpell(w))&&(tp!=='fill'||hasWord(w.ex,w.en))&&(tp!=='letter'||w.L));qs.push(mk(ok[(i+Math.floor(Math.random()*2))%ok.length],w,pool))}
+ return qs;
+}
+function startQuiz(kind,qs,title,id,back){Q={kind,qs,title,id,back,i:0,score:0,picked:null,done:false};go({v:'quiz'})}
+
+function promptHTML(q){
+ const w=q.w;
+ switch(q.type){
+  case'listen':return`<h2>Listen and choose the picture</h2><span class="ar">استمعي واختاري الصورة</span><br><button class="bigplay" data-act="replay">${ico('spk')} Listen</button>`;
+  case'pic':return`<h2>What is this?</h2><span class="ar">ما هذا؟</span><div class="qpic">${pic(w.pic)}</div>`;
+  case'ar':return`<h2>How do you say this in English?</h2><span class="ar">كيف نقولها بالإنجليزية؟</span><div class="qar ar keep">${esc(w.ar)}</div>`;
+  case'fill':return`<h2>Complete the sentence</h2><span class="ar">أكملي الجملة</span><div class="qpic">${pic(w.pic)}</div><p class="sent">${blank(w.ex,w.en)}</p>`;
+  case'spell':return`<h2>Spell the word</h2><span class="ar">اكتبي الكلمة بالحروف</span><div class="qpic">${pic(w.pic)}</div><button class="bigplay" data-act="replay" style="margin:4px auto">${ico('spk')} Hear it</button>`;
+  case'letter':return`<h2>Which letter do you hear?</h2><span class="ar">أي حرف تسمعين؟</span><br><button class="bigplay" data-act="replay">${ico('spk')} Listen</button>`;
+  case'clock':return`<h2>What time is it?</h2><span class="ar">كم الساعة؟</span><div class="qpic">${clockSVG(q.h,q.m)}</div>`;
+  case'trivia':return`<div class="qpic"><span class="em">${q.pic}</span></div><p class="trq">${esc(q.q)}</p><span class="ar">${esc(q.ar)}</span>`;
+ }
+}
+const PRAISE=['Great job!','Excellent!','Super!','You got it!','Well done!','Amazing!'];
+const PRAISE_AR=['أحسنتِ!','ممتاز!','رائع!','برافو!'];
+function quizView(){
+ if(Q.done)return resultView();
+ const q=Q.qs[Q.i],answered=q.type==='spell'?q.res!==null:Q.picked!==null;
+ let body='';
+ if(q.type==='spell'){
+  body=`<div class="built">${q.word.split('').map((c,i)=>{const k=q.built[i];return`<span class="slot${k!==undefined?' f':''}">${k!==undefined?q.tiles[k]:''}</span>`}).join('')}</div>
+  <div class="tilesq">${q.tiles.map((c,k)=>`<button class="lt2" data-act="tile" data-k="${k}"${q.built.includes(k)||answered?' disabled':''}>${c}</button>`).join('')}</div>
+  ${answered?'':`<div class="bar" style="justify-content:center"><button class="btn w" data-act="undo">Undo</button><button class="btn w" data-act="clear">Clear</button></div>`}`;
+ }else{
+  body=`<div class="opts">${q.opts.map((o,k)=>{let c='';if(answered){if(o.ok)c=' ok';else if(k===Q.picked)c=' no'}return`<button class="op${c}" data-act="opt" data-k="${k}"${answered?' disabled':''}>${o.h}</button>`}).join('')}</div>`;
+ }
+ let fb='';
+ if(answered){
+  const good=q.type==='spell'?q.res:q.opts[Q.picked].ok;
+  const right=q.type==='spell'?q.word:q.type==='letter'?q.w.L:q.opts.find(o=>o.ok).say;
+  fb=`<div class="fb ${good?'good':'bad'}"><p>${good?rnd(PRAISE):'Almost! The answer is: '+esc(right)}<span class="ar">${good?rnd(PRAISE_AR):'لا بأس، حاولي مرة أخرى في السؤال القادم'}</span></p><button class="btn ${good?'g':'c'}" data-act="next">${Q.i+1<Q.qs.length?'Next →':'See my stars →'}</button></div>`;
+ }
+ return`<div class="qz"><div class="qh"><button class="bk" data-act="qback" aria-label="Leave the quiz">${ico('back')}</button><h1>${esc(Q.title)}</h1><span class="n">${Q.i+1} / ${Q.qs.length}</span></div>
+ <div class="qbar"><i style="width:${(Q.i+(answered?1:0))/Q.qs.length*100}%"></i></div>
+ <div class="qq">${promptHTML(q)}</div>${body}${fb}</div>`;
+}
+function resultView(){
+ const st=Q.st,n=Q.qs.length;
+ const msg=st===3?['Fantastic!','رائع جدًا!']:st===2?['Very good!','جيد جدًا!']:st===1?['Good try!','محاولة جيدة!']:['Keep practicing!','استمري في التدريب!'];
+ const nt=Q.kind==='topic'?TOPICS[TOPICS.indexOf(TOP[Q.id])+1]:null;
+ return`<div class="qz res"><svg viewBox="0 0 120 130" width="110" height="120" aria-hidden="true"><use href="#owl"/></svg><div class="big">${starStr(st)}</div><h2>${msg[0]}</h2><p class="ar">${msg[1]}</p><p>You got ${Q.score} out of ${n} right.</p>${Q.kind!=='topic'&&Q.kind!=='story'&&st?`<p style="color:var(--leaf)">+${st} bonus stars</p>`:''}
+ <div class="row"><button class="btn" data-act="again">Play again</button>${Q.kind==='topic'?`<button class="btn w" data-act="topic" data-id="${Q.id}">Back to lesson</button>`:''}${Q.kind==='story'?`<button class="btn w" data-act="story" data-id="${Q.id}">Read it again</button>`:''}${nt?`<button class="btn g" data-act="topic" data-id="${nt.id}">Next: ${esc(nt.name)} →</button>`:`<button class="btn w" data-act="home">Home</button>`}</div></div>`;
+}
+function finishQuiz(){
+ Q.done=true;const p=Q.score/Q.qs.length;const st=p>=.9?3:p>=.7?2:p>=.5?1:0;Q.st=st;
+ if(Q.kind==='topic'||Q.kind==='story'){const k=Q.kind==='story'?'story:'+Q.id:Q.id;S.stars[k]=Math.max(S.stars[k]||0,st);S.day.q++}else{S.bonus+=st;S.day.g++;S.best[Q.kind]=Math.max(S.best[Q.kind]||0,Q.score)}
+ activeToday();save();if(st>=2){confetti();beep(true)}
+}
+function answer(good,text){if(good)Q.score++;beep(good);setTimeout(()=>say(text),250)}
+
+function gameQuiz(g){
+ if(g==='trivia'){const qs=shuffle(TRIV.slice()).slice(0,10).map(t=>{const opts=shuffle(t.a.map((a,i)=>({h:esc(a),ok:i===0,say:a})));return{type:'trivia',pic:t.pic,q:t.q,ar:t.ar,opts,speak:t.q,auto:true,w:{}}});startQuiz('trivia',qs,'Trivia quiz',null,{v:'home'})}
+ if(g==='spell'){const ok=ALL.filter(canSpell);const hw=ok.filter(w=>S.heard[w.t+':'+w.en]);const src=hw.length>=8?hw:ok;const seen=new Set(),ws=[];for(const w of shuffle(src.slice())){if(seen.has(w.en))continue;seen.add(w.en);ws.push(w);if(ws.length===8)break}startQuiz('spell',ws.map(w=>mk('spell',w,ALL)),'Spelling bee',null,{v:'home'})}
+ if(g==='clock'){const qs=[];for(let i=0;i<8;i++){const h=1+Math.floor(Math.random()*12),m=rnd([0,15,30,45]),txt=timeText(h,m);const set=new Set([txt]);while(set.size<4){set.add(timeText(1+Math.floor(Math.random()*12),rnd([0,15,30,45])))}qs.push({type:'clock',h,m,w:{},opts:shuffle([...set].map(s=>({h:esc(s),ok:s===txt,say:"It's "+s})))})}startQuiz('clock',qs,'Clock challenge',null,{v:'home'})}
+ if(g==='rush')startRush();
+ if(g==='mem')startMem();
+}
+
+/* ---------- word rush ---------- */
+function rushQ(){const w=rnd(ALL.filter(x=>x.pic[0]!=='#'&&!/^[A-Za-z0-9:]+$/.test(x.pic)));return{w,opts:shuffle([w,...others(w,ALL,3)]).map(x=>({h:esc(x.en),ok:x===w,say:x.en}))}}
+function startRush(){R={end:Date.now()+60000,score:0,q:rushQ(),done:false,flash:''};go({v:'rush'});clearInterval(timer);timer=setInterval(()=>{const left=Math.max(0,R.end-Date.now());const b=$('#rt'),l=$('#rl');if(b)b.style.width=left/600+'%';if(l)l.textContent=Math.ceil(left/1000)+'s';if(!left){clearInterval(timer);endRush()}},200)}
+function endRush(){R.done=true;const st=R.score>=20?3:R.score>=14?2:R.score>=8?1:0;R.st=st;S.bonus+=st;S.day.g++;S.best.rush=Math.max(S.best.rush||0,R.score);activeToday();save();if(st>=2)confetti();render()}
+function rushView(){
+ if(R.done)return`<div class="qz res"><div class="big">${starStr(R.st)}</div><h2>${R.score} words!</h2><p>Your best: ${S.best.rush||0}</p><p class="ar">عدد الكلمات الصحيحة في دقيقة واحدة</p><div class="row"><button class="btn" data-act="game" data-g="rush">Play again</button><button class="btn w" data-act="home">Home</button></div></div>`;
+ return`<div class="qz"><div class="qh"><button class="bk" data-act="home" aria-label="Leave the game">${ico('back')}</button><h1>Word rush</h1><span class="n" id="rl">60s</span></div><div class="timer"><i id="rt" style="width:100%"></i></div>
+ <div class="qq"><p style="font-weight:800;margin:6px 0">Score: ${R.score} ${R.flash}</p><div class="qpic">${pic(R.q.w.pic)}</div></div>
+ <div class="opts">${R.q.opts.map((o,k)=>`<button class="op" data-act="ropt" data-k="${k}">${o.h}</button>`).join('')}</div></div>`;
+}
+
+/* ---------- memory ---------- */
+function startMem(){const t=rnd(TOPICS.filter(t=>t.w.length>=6&&t.id!=='col'));const ws=others({en:'#',pic:'#'},t.w,6);const cards=shuffle(ws.flatMap(w=>[{w,k:'p'},{w,k:'w'}]));M={t,cards,first:null,lock:false,moves:0,found:0,done:false};go({v:'mem'})}
+function memView(){
+ if(M.done)return`<div class="qz res"><div class="big">${starStr(M.st)}</div><h2>You matched them all!</h2><p>${M.moves} moves</p><p class="ar">أحسنتِ! وجدتِ كل الأزواج</p><div class="row"><button class="btn" data-act="game" data-g="mem">Play again</button><button class="btn w" data-act="home">Home</button></div></div>`;
+ return`<div class="qz"><div class="qh"><button class="bk" data-act="home" aria-label="Leave the game">${ico('back')}</button><h1>Memory match: ${esc(M.t.name)}</h1><span class="n">${M.found}/6</span></div>
+ <p style="font-weight:700;color:var(--mut);margin:10px 0 0">Find the picture and its word. Moves: ${M.moves} <span class="ar">ابحثي عن الصورة وكلمتها</span></p>
+ <div class="mem">${M.cards.map((c,k)=>c.o||c.d?`<button class="mc o${c.d?' d':''}" data-act="mcard" data-k="${k}">${c.k==='p'?pic(c.w.pic):esc(c.w.en)}</button>`:`<button class="mc" data-act="mcard" data-k="${k}" aria-label="Hidden card">?</button>`).join('')}</div></div>`;
+}
+function memClick(k){
+ const c=M.cards[k];if(M.lock||c.o||c.d)return;c.o=true;
+ if(M.first===null){M.first=k;if(c.k==='w')say(c.w.en);render();return}
+ const a=M.cards[M.first];M.moves++;
+ if(a.w===c.w){a.d=c.d=true;M.found++;M.first=null;beep(true);say(c.w.en);if(M.found===6){M.st=M.moves<=9?3:M.moves<=13?2:1;S.bonus+=M.st;S.day.g++;S.best.mem=S.best.mem?Math.min(S.best.mem,M.moves):M.moves;activeToday();save();setTimeout(()=>{M.done=true;confetti();render()},900)}render();return}
+ if(c.k==='w')say(c.w.en);M.lock=true;render();setTimeout(()=>{a.o=c.o=false;M.first=null;M.lock=false;render()},1100);
+}
+
+/* ---------- word of the day, search, stories, dreams, recording ---------- */
+function wotd(){const d=today();let h=7;for(const c of d)h=(h*31+c.charCodeAt(0))%100003;const w=ALL[h%ALL.length];return`<div class="wotd"><span class="k">Word of the day <span class="ar">كلمة اليوم</span></span><button class="wd" data-act="sayw" data-t="${w.t}" data-i="${w.i}">${pic(w.pic)}<span><b>${esc(w.en)}</b><span class="ar">${esc(w.ar)}</span><small>${esc(fillName(w.ex))}</small></span></button></div>`}
+function storiesBand(){return`<section class="sec stories"><div class="wrap"><div class="sh"><h2>Stories</h2><span class="ar">قصص قصيرة</span></div><div class="strs">${STORIES.map(s=>{const st=S.stars['story:'+s.id]||0;return`<button class="str" data-act="story" data-id="${s.id}"><span class="sp">${s.pic}</span><b>${esc(s.title)}</b><span class="ar">${esc(s.ar)}</span><span class="vl">${esc(s.val)}</span><span class="st" aria-label="${st} of 3 stars">${starStr(st)}</span></button>`}).join('')}</div></div></section>`}
+function searchBand(){return`<section class="sec"><div class="wrap"><div class="sh"><h2>Find a word</h2><span class="ar">ابحثي عن كلمة</span></div><input type="search" id="srch" placeholder="Type a word in English or Arabic" autocomplete="off" aria-label="Find a word"><div id="sres" class="sres"></div></div></section>`}
+function searchRes(q){q=q.trim().toLowerCase();if(!q)return'';const seen=new Set();const r=ALL.filter(w=>{const k=w.en+'|'+w.t;if(seen.has(k))return false;seen.add(k);return w.en.toLowerCase().includes(q)||w.ar.includes(q)}).slice(0,12);if(!r.length)return`<p class="help">No word found. Try another word. <span class="ar">لم نجد الكلمة.</span></p>`;return r.map(w=>`<div class="sr">${pic(w.pic)}<div><b>${esc(w.en)}</b><span class="ar">${esc(w.ar)}</span></div><button class="pl" style="--c:var(--sky)" data-act="sayw" data-t="${w.t}" data-i="${w.i}" aria-label="Hear ${esc(w.en)}">${ico('spk')}</button><button class="sl" data-act="topic" data-id="${w.t}">${esc(TOP[w.t].name)} →</button></div>`).join('')}
+function storyView(){const s=STO[V.id],st=S.stars['story:'+s.id]||0;
+ return`<section class="th" style="--c:#0e9f8e"><div class="wrap"><button class="bk" data-act="home" aria-label="Back to home">${ico('back')}</button><span class="ic">${s.pic}</span><div><h1>${esc(s.title)}</h1><span class="ar">${esc(s.ar)}</span></div><div class="st">${starStr(st)}<small>${esc(s.val)}</small></div></div></section>
+ <div class="wrap" style="--c:#0e9f8e"><p class="tip">Listen to the story and follow the words. Tap a sentence to hear it again. Then answer the questions. <span class="ar">استمعي إلى القصة وتابعي الكلمات، ثم أجيبي عن الأسئلة.</span></p>
+ <div class="bar"><button class="btn" data-act="readstory">${ico('spk')} Read to me</button><button class="btn w" data-act="readstory" data-s="1">Read slowly</button><button class="btn w" data-act="stop">Stop</button></div>
+ <div class="sents">${s.s.map((x,i)=>`<button class="sen" id="sen${i}" data-act="sent" data-i="${i}"><b>${esc(x[0])}</b><span class="ar">${esc(x[1])}</span></button>`).join('')}</div>
+ <button class="btn g" data-act="storyquiz" style="margin:18px 0 44px;min-height:56px;font-size:19px">Answer ${s.q.length} questions →</button></div>`}
+function readStory(slow){if(!synth){toast('Sound needs Chrome, Safari or Edge on this device.');return}const s=STO[V.id];try{synth.cancel();s.s.forEach((x,i)=>{const u=mkU(x[0],slow);u.onstart=()=>{document.querySelectorAll('.sen.on').forEach(e=>e.classList.remove('on'));const e=document.getElementById('sen'+i);if(e){e.classList.add('on');try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(z){}}};if(i===s.s.length-1)u.onend=()=>{const e=document.getElementById('sen'+i);if(e)e.classList.remove('on')};synth.speak(u)})}catch(e){}}
+function storyQuiz(id){const s=STO[id];const qs=s.q.map(q=>({type:'trivia',pic:s.pic,q:q[0],ar:q[1],w:{},opts:shuffle(q.slice(2).map((a,i)=>({h:esc(a),ok:i===0,say:a}))),speak:q[0],auto:true}));startQuiz('story',qs,s.title,id,{v:'story',id})}
+const REASONS=[['help people','أساعد الناس'],['learn new things','أتعلم أشياء جديدة'],['travel the world','أسافر حول العالم'],['build new things','أصنع أشياء جديدة'],['make people happy','أُسعد الناس'],['make my family proud','أجعل عائلتي فخورة بي']];
+const art=s=>/^[aeiou]/i.test(s)?'an':'a';
+const dreamJob=()=>{const d=S.dream||{j:1,r:0},j=TOP.jobs.w[d.j]||TOP.jobs.w[0];return art(j.en)+' '+j.en};
+const dreamSentence=()=>{const d=S.dream||{j:1,r:0},r=REASONS[d.r]||REASONS[0];return`When I grow up, I want to be ${dreamJob()} because I want to ${r[0]}.`};
+function dreamView(){const d=S.dream||{j:1,r:0},J=TOP.jobs.w,j=J[d.j]||J[0],r=REASONS[d.r]||REASONS[0];
+ return`<p class="tip">Build your dream sentence: choose a job and a reason, then say it out loud. <span class="ar">اكتبي جملة حلمك: اختاري مهنة وسببًا، ثم قوليها بصوت عالٍ.</span></p>
+ <div class="dream"><div class="dcard"><span class="em">${j.pic}</span><p class="dsen">${esc(dreamSentence())}</p><p class="ar">عندما أكبر أريد أن أعمل في مهنة: ${esc(j.ar)}، لأنني أريد أن ${esc(r[1])}.</p><div class="bar" style="justify-content:center"><button class="btn" data-act="saydream">${ico('spk')} Hear it</button><button class="btn w" data-act="saydream" data-s="1">Slowly</button></div>${S.dream?'<p class="saved">Saved on your home page ✓</p>':''}</div>
+ <div><h3 class="dh">1. Choose a job <span class="ar">اختاري مهنة</span></h3><div class="dopts">${J.map((x,i)=>`<button class="dop${S.dream&&i===d.j?' on':''}" data-act="dreamj" data-i="${i}"><span class="de">${x.pic}</span>${esc(x.en)}</button>`).join('')}</div>
+ <h3 class="dh">2. Choose a reason <span class="ar">اختاري سببًا</span></h3><div class="dopts">${REASONS.map((x,i)=>`<button class="dop${S.dream&&i===d.r?' on':''}" data-act="dreamr" data-i="${i}">${esc(x[0])}<span class="ar">${esc(x[1])}</span></button>`).join('')}</div></div></div>`}
+let REC=null;
+async function recordMe(b){
+ if(REC){try{REC.stop()}catch(e){}return}
+ try{const stm=await navigator.mediaDevices.getUserMedia({audio:true});const r=new MediaRecorder(stm),ch=[];r.ondataavailable=e=>ch.push(e.data);
+  r.onstop=()=>{stm.getTracks().forEach(t=>t.stop());REC=null;b.textContent='Record me';b.classList.remove('on');const a=new Audio(URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/webm'})));a.play().catch(()=>{})};
+  REC=r;r.start();b.textContent='Stop';b.classList.add('on');setTimeout(()=>{if(REC===r)r.stop()},6000)}
+ catch(e){toast('Recording works when Englishland opens from its own website link. Here the microphone is blocked.')}
+}
+
+/* ---------- render ---------- */
+function render(){
+ dayCheck();document.body.classList.toggle('noar',!S.arabic);
+ app.innerHTML=V.v==='home'?home():V.v==='story'?storyView():V.v==='topic'?topicView():V.v==='quiz'?quizView():V.v==='rush'?rushView():memView();
+ chips();
+ if(V.v==='quiz'&&!Q.done){const q=Q.qs[Q.i];if(q.auto&&!q.spoke){q.spoke=1;setTimeout(()=>say(q.speak),300)}}
+}
+function go(v){if(v.v!=='rush')clearInterval(timer);V=v;render();window.scrollTo(0,0)}
+
+function nameModal(){
+ $('#modal').innerHTML=`<div class="modal"><form id="nf"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#owl"/></svg><h2>Hi! What’s your name?</h2><p class="ar keep" style="margin:0;font-size:18px">مرحبًا! ما اسمك؟</p><input type="text" id="nm" maxlength="20" autocomplete="off" value="${esc(S.name)}" placeholder="Type your name" required><button class="btn g" type="submit">Let’s start!</button></form></div>`;
+ setTimeout(()=>{const i=$('#nm');if(i)i.focus()},50);
+}
+
+document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const v=$('#nm').value.trim();if(!v)return;S.name=v;save();$('#modal').innerHTML='';render();say(`Hello ${v}! Let's learn English!`)});
+document.addEventListener('change',e=>{
+ const id=e.target.id;if(id==='acc'){S.accent=e.target.value;S.voice='';const v=$('#vce');if(v)v.innerHTML=voiceOpts();say('Hello! I am your English voice.')}else if(id==='sty'){S.style=e.target.value;S.voice='';const v=$('#vce');if(v)v.innerHTML=voiceOpts();say(S.style==='boy'||S.style==='man'?'Hello! I am a boy voice.':'Hello! How are you today?')}else if(id==='vce'){S.voice=e.target.value;say('Hello! How are you today?')}else if(id==='spd'){S.slow=e.target.value==='1'}else if(id==='arh'){S.arabic=e.target.checked;document.body.classList.toggle('noar',!S.arabic)}else return;save();
+});
+let resetArmed=false;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+ const t=V.v==='topic'?TOP[V.id]:null;
+ switch(a){
+  case'home':go({v:'home'});break;
+  case'topic':go({v:'topic',id:b.dataset.id,tab:'learn'});break;
+  case'tab':V.tab=b.dataset.tab;render();break;
+  case'say':case'slow':{const w=t.w[i];say(w.L?[w.L,w.en,w.ex]:[w.en,w.ex],a==='slow');const k=t.id+':'+w.en;if(!S.heard[k]){S.heard[k]=1}S.day.h++;save();b.closest('.wc').classList.add('got');chips();break}
+  case'sayp':say(t.p[i].en,!!b.dataset.s);break;
+  case'playall':say(t.w.map(w=>w.en));t.w.forEach(w=>{S.heard[t.id+':'+w.en]=1});S.day.h+=Math.min(t.w.length,10);save();document.querySelectorAll('.wc').forEach(c=>c.classList.add('got'));break;
+  case'stop':try{synth.cancel()}catch(x){}break;
+  case'clearticks':t.w.forEach(w=>{delete S.heard[t.id+':'+w.en]});save();render();toast('Ticks cleared. Start again!');break;
+  case'fam':say(b.dataset.en==='me'?'This is me!':'This is my '+b.dataset.en+'.');break;
+  case'saytime':say("It's "+timeText(+b.dataset.h,+b.dataset.m)+'.');break;
+  case'quiz':startQuiz('topic',topicQuiz(t),t.name,t.id,{v:'topic',id:t.id,tab:'prac'});break;
+  case'game':gameQuiz(b.dataset.g);break;
+  case'again':if(Q.kind==='story')storyQuiz(Q.id);else if(Q.kind==='topic')startQuiz('topic',topicQuiz(TOP[Q.id]),Q.title,Q.id,Q.back);else gameQuiz(Q.kind);break;
+  case'qback':go(Q.back);break;
+  case'replay':{const q=Q.qs[Q.i];say(q.speak);break}
+  case'opt':{const q=Q.qs[Q.i];if(Q.picked!==null)break;Q.picked=+b.dataset.k;const o=q.opts[Q.picked];const right=q.opts.find(x=>x.ok);answer(o.ok,q.type==='fill'?q.w.ex:q.type==='trivia'?right.say:right.say);render();break}
+  case'tile':{const q=Q.qs[Q.i];const k=+b.dataset.k;if(q.res!==null||q.built.includes(k))break;q.built.push(k);say(q.tiles[k].toLowerCase());if(q.built.length===q.word.length){q.res=q.built.map(x=>q.tiles[x]).join('')===q.word;answer(q.res,q.w.en)}render();break}
+  case'undo':Q.qs[Q.i].built.pop();render();break;
+  case'clear':Q.qs[Q.i].built=[];render();break;
+  case'next':Q.i++;Q.picked=null;if(Q.i>=Q.qs.length)finishQuiz();render();window.scrollTo(0,0);break;
+  case'ropt':{if(R.done)break;const o=R.q.opts[+b.dataset.k];if(o.ok){R.score++;R.flash='✓';beep(true);say(o.say)}else{R.flash='✗ it was '+esc(R.q.opts.find(x=>x.ok).say);beep(false)}R.q=rushQ();render();break}
+  case'mcard':memClick(+b.dataset.k);break;
+  case'sayw':{const tt=TOP[b.dataset.t],w=tt.w[+b.dataset.i];say(w.L?[w.L,w.en,w.ex]:[w.en,w.ex]);S.heard[tt.id+':'+w.en]=1;S.day.h++;save();chips();break}
+  case'story':go({v:'story',id:b.dataset.id});break;
+  case'readstory':readStory(!!b.dataset.s);break;
+  case'sent':{const x=STO[V.id].s[i];say(x[0]);document.querySelectorAll('.sen.on').forEach(z=>z.classList.remove('on'));b.classList.add('on');break}
+  case'storyquiz':storyQuiz(V.id);break;
+  case'dreamj':S.dream=Object.assign({j:1,r:0},S.dream||{},{j:i});save();render();say('I want to be '+dreamJob()+'.');break;
+  case'dreamr':S.dream=Object.assign({j:1,r:0},S.dream||{},{r:i});save();render();break;
+  case'saydream':say(dreamSentence(),!!b.dataset.s);break;
+  case'rec':recordMe(b);break;
+  case'claim':S.bonus+=5;S.day.c=1;save();confetti();beep(true);render();break;
+  case'rename':nameModal();break;
+  case'test':say(`Hello ${S.name||'friend'}! I can speak English. Can you?`);break;
+  case'reset':if(!resetArmed){resetArmed=true;b.textContent='Tap again to erase everything';b.classList.add('c');setTimeout(()=>{resetArmed=false;const r=$('#rst');if(r){r.textContent='Erase my progress';r.classList.remove('c')}},4000)}else{const nm=S.name;Object.assign(S,{stars:{},heard:{},bonus:0,streak:0,last:'',day:{d:'',h:0,q:0,g:0,c:0},best:{}});S.name=nm;save();resetArmed=false;render();toast('Progress erased. Fresh start!')}break;
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='srch'){const r=$('#sres');if(r)r.innerHTML=searchRes(e.target.value)}});
+document.addEventListener('keydown',e=>{if(V.v==='quiz'&&Q&&!Q.done&&/^[1-4]$/.test(e.key)){const btn=document.querySelectorAll('.op')[+e.key-1];if(btn&&!btn.disabled)btn.click()}});
+
+render();
+if(!S.name)nameModal();
+}
+</script>
+</body>
+</html>
