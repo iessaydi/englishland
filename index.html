@@ -1280,7 +1280,7 @@ const TOTAL=ALL.length;
 
 /* ---------- state ---------- */
 const KEY='englishland.v1';
-const S={style:'auto',dream:null,voice:'',name:'',stars:{},heard:{},bonus:0,streak:0,last:'',day:{d:'',h:0,q:0,g:0,c:0},best:{},accent:'en-US',slow:false,arabic:true};
+const S={hv:'f',style:'auto',dream:null,voice:'',name:'',stars:{},heard:{},bonus:0,streak:0,last:'',day:{d:'',h:0,q:0,g:0,c:0},best:{},accent:'en-US',slow:false,arabic:true};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const ds=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -1307,10 +1307,27 @@ const enVoices=()=>voices.filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>vscore(
 function voice(){const en=enVoices();if(S.voice){const c=en.find(v=>v.name===S.voice);if(c)return c}return en[0]||null}
 const clean=t=>fillName(t).replace(/[^\p{L}\p{N}\s'.,!?:\-]/gu,' ').trim();
 function mkU(t,slow){const u=new SpeechSynthesisUtterance(clean(t));const v=voice();if(v)u.voice=v;u.lang=v?v.lang:S.accent;u.rate=(slow||S.slow)?0.72:0.95;u.pitch=(S.style==='girl'||S.style==='boy')?1.35:1;return u}
-function say(list,slow){
- if(!synth){toast('Sound needs Chrome, Safari or Edge on this device.');return}
- try{synth.cancel();[].concat(list).filter(Boolean).forEach(x=>synth.speak(mkU(x,slow)))}catch(e){}
-}
+let HAS=new Set();
+try{fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){HAS=new Set(j);const n=$('#vnote');if(n)n.textContent='Natural voices are ready.'}}).catch(()=>{})}catch(e){}
+const AU=new Audio();AU.preload='auto';
+let PQ=0;
+const keyOf=t=>fillName(String(t)).replace(/[^\p{L}\p{N}\s'.,!?:\-]/gu,' ').replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim().toLowerCase();
+function fnv(s){let h=0x811c9dc5;for(const x of new TextEncoder().encode(s)){h^=x;h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+function stopAll(){PQ++;try{synth&&synth.cancel()}catch(e){}try{AU.pause()}catch(e){}}
+const LETN={a:'ay',b:'bee',c:'see',d:'dee',e:'ee',f:'eff',g:'jee',h:'aitch',i:'eye',j:'jay',k:'kay',l:'ell',m:'em',n:'en',o:'oh',p:'pee',q:'cue',r:'ar',s:'ess',t:'tee',u:'you',v:'vee',w:'double you',x:'ex',y:'why',z:'zee'};
+function tts(t,slow,done){if(!synth){done();return}if(/^[A-Za-z]$/.test(t))t=LETN[t.toLowerCase()];try{const u=mkU(t,slow);u.onend=u.onerror=()=>done();synth.speak(u)}catch(e){done()}}
+function playOne(t,slow,id){return new Promise(res=>{
+ if(id!==PQ)return res();
+ const k=fnv(keyOf(t)),v=S.hv||'f';
+ if(v!=='dev'&&HAS.has(k)){
+  let fin=false;const done=()=>{if(!fin){fin=true;res()}};
+  AU.onended=done;AU.onerror=()=>{if(!fin)tts(t,slow,done)};
+  AU.src='audio/'+v+'/'+k+'.mp3';AU.playbackRate=(slow||S.slow)?0.72:1;try{AU.preservesPitch=true}catch(e){}
+  const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{if(!fin)tts(t,slow,done)});
+ }else tts(t,slow,res);
+})}
+async function sayQ(list,slow,each){stopAll();const id=PQ;const L=[].concat(list).filter(Boolean);for(let i=0;i<L.length;i++){if(id!==PQ)return;if(each)each(i);await playOne(L[i],slow,id)}if(id===PQ&&each)each(-1)}
+function say(list,slow){if(!synth&&!HAS.size){toast('Sound needs Chrome, Safari or Edge on this device.');return}sayQ(list,slow)}
 let AC;
 function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,659,784]:[330,262]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.2,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.25);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
@@ -1358,7 +1375,8 @@ function home(){
  <div class="tiles">${TOPICS.filter(t=>t.lvl===i+1).map(t=>{const s=S.stars[t.id]||0,h=heardIn(t);return`<button class="tile${t===nt?' new':''}" data-act="topic" data-id="${t.id}"><span class="ti">${t.icon}</span><b>${esc(t.name)}</b><span class="ar">${t.ar}</span><span class="st" aria-label="${s} of 3 stars">${starStr(s)}</span><span class="pb"><i style="width:${h/t.w.length*100}%"></i></span></button>`}).join('')}</div></div></section>`).join('')}
  <section class="sec set"><div class="wrap"><div class="sh"><h2>Settings</h2><span class="ar">الإعدادات</span></div>
  <div class="setg">
- <div class="field"><label for="acc">Voice accent</label><select id="acc"><option value="en-US"${S.accent==='en-US'?' selected':''}>American English</option><option value="en-GB"${S.accent==='en-GB'?' selected':''}>British English</option></select></div>
+ <div class="field"><label for="hv">Voice</label><select id="hv"><option value="f"${(S.hv||'f')==='f'?' selected':''}>Natural voice: woman (best)</option><option value="m"${S.hv==='m'?' selected':''}>Natural voice: man</option><option value="dev"${S.hv==='dev'?' selected':''}>This device’s voice</option></select><span id="vnote" style="font-size:14px;color:var(--mut)">${HAS.size?'Natural voices are ready.':'Natural voices play on the Englishland website link.'}</span></div>
+ <div class="field"><label for="acc">Device voice accent</label><select id="acc"><option value="en-US"${S.accent==='en-US'?' selected':''}>American English</option><option value="en-GB"${S.accent==='en-GB'?' selected':''}>British English</option></select></div>
  <div class="field"><label for="vce">Voice</label><select id="vce">${voiceOpts()}</select><span style="font-size:14px;color:var(--mut)">Try a few and keep the most human one. Voices marked Natural, Enhanced or Google sound best.</span></div>
  <div class="field"><label for="sty">Voice style</label><select id="sty">${[['auto','Automatic'],['woman','Woman'],['man','Man'],['girl','Girl (higher voice)'],['boy','Boy (higher voice)']].map(o=>`<option value="${o[0]}"${S.style===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><span style="font-size:14px;color:var(--mut)">Uses the voices on this device.</span></div>
  <div class="field"><label for="spd">Speaking speed</label><select id="spd"><option value="0"${!S.slow?' selected':''}>Normal</option><option value="1"${S.slow?' selected':''}>Slow</option></select></div>
@@ -1533,7 +1551,7 @@ function storyView(){const s=STO[V.id],st=S.stars['story:'+s.id]||0;
  <div class="bar"><button class="btn" data-act="readstory">${ico('spk')} Read to me</button><button class="btn w" data-act="readstory" data-s="1">Read slowly</button><button class="btn w" data-act="stop">Stop</button></div>
  <div class="sents">${s.s.map((x,i)=>`<button class="sen" id="sen${i}" data-act="sent" data-i="${i}"><b>${esc(x[0])}</b><span class="ar">${esc(x[1])}</span></button>`).join('')}</div>
  <button class="btn g" data-act="storyquiz" style="margin:18px 0 44px;min-height:56px;font-size:19px">Answer ${s.q.length} questions →</button></div>`}
-function readStory(slow){if(!synth){toast('Sound needs Chrome, Safari or Edge on this device.');return}const s=STO[V.id];try{synth.cancel();s.s.forEach((x,i)=>{const u=mkU(x[0],slow);u.onstart=()=>{document.querySelectorAll('.sen.on').forEach(e=>e.classList.remove('on'));const e=document.getElementById('sen'+i);if(e){e.classList.add('on');try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(z){}}};if(i===s.s.length-1)u.onend=()=>{const e=document.getElementById('sen'+i);if(e)e.classList.remove('on')};synth.speak(u)})}catch(e){}}
+function readStory(slow){const s=STO[V.id];sayQ(s.s.map(x=>x[0]),slow,i=>{document.querySelectorAll('.sen.on').forEach(e=>e.classList.remove('on'));if(i<0)return;const e=document.getElementById('sen'+i);if(e){e.classList.add('on');try{e.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(z){}}})}
 function storyQuiz(id){const s=STO[id];const qs=s.q.map(q=>({type:'trivia',pic:s.pic,q:q[0],ar:q[1],w:{},opts:shuffle(q.slice(2).map((a,i)=>({h:esc(a),ok:i===0,say:a}))),speak:q[0],auto:true}));startQuiz('story',qs,s.title,id,{v:'story',id})}
 const REASONS=[['help people','أساعد الناس'],['learn new things','أتعلم أشياء جديدة'],['travel the world','أسافر حول العالم'],['build new things','أصنع أشياء جديدة'],['make people happy','أُسعد الناس'],['make my family proud','أجعل عائلتي فخورة بي']];
 const art=s=>/^[aeiou]/i.test(s)?'an':'a';
@@ -1569,7 +1587,7 @@ function nameModal(){
 
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const v=$('#nm').value.trim();if(!v)return;S.name=v;save();$('#modal').innerHTML='';render();say(`Hello ${v}! Let's learn English!`)});
 document.addEventListener('change',e=>{
- const id=e.target.id;if(id==='acc'){S.accent=e.target.value;S.voice='';const v=$('#vce');if(v)v.innerHTML=voiceOpts();say('Hello! I am your English voice.')}else if(id==='sty'){S.style=e.target.value;S.voice='';const v=$('#vce');if(v)v.innerHTML=voiceOpts();say(S.style==='boy'||S.style==='man'?'Hello! I am a boy voice.':'Hello! How are you today?')}else if(id==='vce'){S.voice=e.target.value;say('Hello! How are you today?')}else if(id==='spd'){S.slow=e.target.value==='1'}else if(id==='arh'){S.arabic=e.target.checked;document.body.classList.toggle('noar',!S.arabic)}else return;save();
+ const id=e.target.id;if(id==='hv'){S.hv=e.target.value;save();say('Hello! How are you today?');return}if(id==='acc'){S.accent=e.target.value;S.voice='';const v=$('#vce');if(v)v.innerHTML=voiceOpts();say('Hello! I am your English voice.')}else if(id==='sty'){S.style=e.target.value;S.voice='';const v=$('#vce');if(v)v.innerHTML=voiceOpts();say(S.style==='boy'||S.style==='man'?'Hello! I am a boy voice.':'Hello! How are you today?')}else if(id==='vce'){S.voice=e.target.value;say('Hello! How are you today?')}else if(id==='spd'){S.slow=e.target.value==='1'}else if(id==='arh'){S.arabic=e.target.checked;document.body.classList.toggle('noar',!S.arabic)}else return;save();
 });
 let resetArmed=false;
 document.addEventListener('click',e=>{
@@ -1582,7 +1600,7 @@ document.addEventListener('click',e=>{
   case'say':case'slow':{const w=t.w[i];say(w.L?[w.L,w.en,w.ex]:[w.en,w.ex],a==='slow');const k=t.id+':'+w.en;if(!S.heard[k]){S.heard[k]=1}S.day.h++;save();b.closest('.wc').classList.add('got');chips();break}
   case'sayp':say(t.p[i].en,!!b.dataset.s);break;
   case'playall':say(t.w.map(w=>w.en));t.w.forEach(w=>{S.heard[t.id+':'+w.en]=1});S.day.h+=Math.min(t.w.length,10);save();document.querySelectorAll('.wc').forEach(c=>c.classList.add('got'));break;
-  case'stop':try{synth.cancel()}catch(x){}break;
+  case'stop':stopAll();break;
   case'clearticks':t.w.forEach(w=>{delete S.heard[t.id+':'+w.en]});save();render();toast('Ticks cleared. Start again!');break;
   case'fam':say(b.dataset.en==='me'?'This is me!':'This is my '+b.dataset.en+'.');break;
   case'saytime':say("It's "+timeText(+b.dataset.h,+b.dataset.m)+'.');break;
